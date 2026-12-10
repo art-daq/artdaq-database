@@ -61,7 +61,6 @@ class ovlKeyValue {
   template <typename T>
   T const& objectValue(object_t::key_type const& /*key*/) const;
 
- private:
   object_t::key_type _key;
   value_t& _value;
 };
