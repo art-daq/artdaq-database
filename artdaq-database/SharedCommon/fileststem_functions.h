@@ -1,11 +1,11 @@
 #ifndef ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_FILESTSTEM_FUNCTIONS_H_
 #define ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_FILESTSTEM_FUNCTIONS_H_
 
+#include "artdaq-database/SharedCommon/shared_datatypes.h"
+
 #include <list>
 #include <string>
 #include <vector>
-
-#include "artdaq-database/SharedCommon/shared_datatypes.h"
 
 namespace artdaq {
 namespace database {

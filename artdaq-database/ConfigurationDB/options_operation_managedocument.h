@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace basictypes {
 struct JsonData;
-}
+}  // namespace basictypes
 
 namespace configuration {
 namespace apiliteral = artdaq::database::configapi::literal;
@@ -24,7 +24,7 @@ using artdaq::database::configuration::options::data_format_t;
 
 class ManageDocumentOperation final : public OperationBase {
  public:
-  ManageDocumentOperation(std::string const&);
+  explicit ManageDocumentOperation(std::string const&);
 
   std::string const& version() const;
   std::string const& version(std::string const&);
@@ -68,13 +68,13 @@ class ManageDocumentOperation final : public OperationBase {
 namespace debug {
 namespace options {
 void ManageDocuments();
-}
+}  // namespace options
 }  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq
 
-namespace {
+namespace {  // NOLINT
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configuration::ManageDocumentOperation& r) {
   std::ostringstream s;
@@ -82,6 +82,7 @@ inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configur
   msg_append(s.str().c_str());
   return *this;
 }
+// NOLINTNEXTLINE
 }  // namespace
 
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_CONFIGURATIONDB_OPTIONS_OPERATION_MANAGEDOCUMENT_H_

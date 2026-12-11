@@ -15,9 +15,11 @@
 #include <thread>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
+
+// NOLINTBEGIN(runtime/output_format)
 
 bool isFileSystemDB() {
   const char* uri = std::getenv("ARTDAQ_DATABASE_URI");
@@ -26,8 +28,8 @@ bool isFileSystemDB() {
 
 struct MultithreadedStoreTestData {
   MultithreadedStoreTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== MULTITHREADED STORE TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n";
     std::cout << "Tests for: versionInfo.validate(), parallel unassignments, _mt correctness\n";
@@ -60,7 +62,7 @@ struct MultithreadedStoreTestData {
   int baseVersion;
 };
 
-MultithreadedStoreTestData fixture;
+MultithreadedStoreTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(multithreaded_store_test)
 
@@ -547,3 +549,5 @@ BOOST_AUTO_TEST_CASE(mt_duplicate_rejection) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

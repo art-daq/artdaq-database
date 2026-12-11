@@ -1,19 +1,18 @@
-#include <fstream>
-#include <iostream>
-
-#include <boost/any.hpp>
-#include <boost/exception/diagnostic_information.hpp>
-#include <boost/program_options.hpp>
-#include <cstddef>
-#include <iterator>
-#include <regex>
-
 #include "artdaq-database/ConfigurationDB/configurationdb.h"
 #include "artdaq-database/DataFormats/Fhicl/fhicljsondb.h"
 #include "artdaq-database/DataFormats/Json/json_common.h"
 #include "artdaq-database/JsonDocument/JSONDocument.h"
 #include "artdaq-database/SharedCommon/printStackTrace.h"
 #include "artdaq-database/SharedCommon/process_exit_codes.h"
+
+#include <boost/any.hpp>
+#include <boost/exception/diagnostic_information.hpp>
+#include <boost/program_options.hpp>
+#include <cstddef>
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <regex>
 
 namespace bpo = boost::program_options;
 namespace fjlib = artdaq::database::fhicljson;

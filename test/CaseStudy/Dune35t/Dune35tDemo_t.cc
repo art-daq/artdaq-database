@@ -19,8 +19,8 @@ namespace bpo = boost::program_options;
 
 using Options = cf::ManageDocumentOperation;
 
-using artdaq::database::basictypes::JsonData;
-using artdaq::database::docrecord::JSONDocument;
+using artdaq::database::basictypes::JsonData;     // NOLINT
+using artdaq::database::docrecord::JSONDocument;  // NOLINT
 
 int main(int argc, char* argv[]) try {
   artdaq::database::configuration::debug::ExportImport();
@@ -193,7 +193,8 @@ int main(int argc, char* argv[]) try {
             << ")\n";
 
   std::cout << "First mismatch at position " << std::distance(expected.begin(), mismatch.first) << ", (exp,ret)=(0x" << std::hex
-            << (unsigned int)*mismatch.first << ",0x" << (unsigned int)*mismatch.second << ")\n";
+            << (unsigned int)*mismatch.first << ",0x"    // NOLINT
+            << (unsigned int)*mismatch.second << ")\n";  // NOLINT
 
   auto file_out_name = std::string(db::filesystem::mkdir(tmpdir))
                            .append("/")
@@ -201,7 +202,7 @@ int main(int argc, char* argv[]) try {
                            .append("-")
                            .append(options.operation())
                            .append("-")
-                           .append(basename((char*)file_src_name.c_str()))
+                           .append(basename((char*)file_src_name.c_str()))  // NOLINT
                            .append(".txt");
 
   db::write_buffer_to_file(returned, file_out_name);
@@ -212,4 +213,4 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cout << "Process exited with error: " << ::debug::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)

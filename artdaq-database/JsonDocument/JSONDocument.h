@@ -10,7 +10,7 @@ namespace artdaq {
 namespace database {
 namespace basictypes {
 struct JsonData;
-}
+}  // namespace basictypes
 namespace docrecord {
 
 using artdaq::database::basictypes::JsonData;
@@ -25,9 +25,9 @@ class JSONDocument final {
   friend class JSONDocumentMigrator;
 
  public:
-  JSONDocument(JsonData const&);
-  JSONDocument(std::string const&);
-  JSONDocument(value_t);
+  JSONDocument(JsonData const&);     // NOLINT(runtime/explicit)
+  JSONDocument(std::string const&);  // NOLINT(runtime/explicit)
+  JSONDocument(value_t);             // NOLINT(runtime/explicit)
   JSONDocument();
 
   // returns inserted child
@@ -93,7 +93,6 @@ class JSONDocument final {
   JSONDocument& self() { return *this; }
   JSONDocument const& self() const { return *this; }
 
- private:
   value_t _value;
   mutable std::string _cached_json_buffer;
   mutable bool _isDirty;
@@ -118,14 +117,15 @@ std::vector<path_t> split_path(path_t const&);
 }  // namespace database
 }  // namespace artdaq
 
-namespace {
+namespace {  // NOLINT
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::docrecord::JSONDocument& r) {
-  std::ostringstream s;
+  std::ostringstream s;  // NOLINT
   s << r;
   msg_append(s.str().c_str());
   return *this;
 }
+// NOLINTNEXTLINE
 }  // namespace
 
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_JSONDOCUMENT_JSONDOCUMENT_H_

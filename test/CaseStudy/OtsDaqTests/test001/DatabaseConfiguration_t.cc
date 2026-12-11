@@ -1,7 +1,7 @@
 #define BOOST_TEST_DYN_LINK
 #define BOOST_TEST_MODULE (DatabaseConfigurationInterface test)
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 #include "artdaq-database/ConfigurationDB/Multitasker.h"
 #include "artdaq-database/ConfigurationDB/configuration_common.h"
@@ -21,6 +21,8 @@
 #include <iostream>
 #include <memory>
 #include <string>
+
+// NOLINTBEGIN(runtime/output_format)
 
 struct TestData {
   TestData() {
@@ -66,16 +68,16 @@ struct TestData {
   int version() { return _version; }
   int oldConfigCount() { return _oldConfigCount; }
 
-  const int _version = (srand(time(nullptr)), rand() % 99999 + 100000);
+  const int _version = (srand(time(nullptr)), rand() % 99999 + 100000);  // NOLINT
 
   int _oldConfigCount = 0;
 
-  int rand_version() { return (srand(time(nullptr)), rand() % 88888 + 211111); }
+  int rand_version() { return (srand(time(nullptr)), rand() % 88888 + 211111); }  // NOLINT
 };
 
 using namespace ots;
 
-TestData fixture;
+TestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(databaseconfiguration_test)
 
@@ -130,7 +132,7 @@ BOOST_AUTO_TEST_CASE(store_configuration) {
   fixture.updateConfigCount(configs.size());
 
   std::cout << "Found configs (store_configuration): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
   ifc.storeGlobalConfiguration(map, configName);
@@ -162,7 +164,7 @@ BOOST_AUTO_TEST_CASE(store_configuration_mt) {
   fixture.updateConfigCount(configs.size());
 
   std::cout << "Found configs (store_configuration_mt): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
   ifc.storeGlobalConfiguration_mt(map, configName);
@@ -194,14 +196,14 @@ BOOST_AUTO_TEST_CASE(find_all_configurations_all) {
   auto configs = ifc.findAllGlobalConfigurations();
 
   std::cout << "Found configs (find_all_configurations_all): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
   BOOST_CHECK_EQUAL(configs.size(), fixture.oldConfigCount() + 1);
 
   auto configName = std::string{"config"} + std::to_string(fixture.version());
 
-  auto found = (std::find(configs.begin(), configs.end(), configName) != configs.end());
+  auto found = (configs.find(configName) != configs.end());
 
   BOOST_CHECK_EQUAL(found, true);
 }
@@ -212,14 +214,14 @@ BOOST_AUTO_TEST_CASE(find_all_configurations_wildcard) {
   auto configs = ifc.findAllGlobalConfigurations("*");
 
   std::cout << "Found configs (find_all_configurations_wildcard): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
   BOOST_CHECK_EQUAL(configs.size(), fixture.oldConfigCount() + 1);
 
   auto configName = std::string{"config"} + std::to_string(fixture.version());
 
-  auto found = (std::find(configs.begin(), configs.end(), configName) != configs.end());
+  auto found = (configs.find(configName) != configs.end());
 
   BOOST_CHECK_EQUAL(found, true);
 }
@@ -232,10 +234,10 @@ BOOST_AUTO_TEST_CASE(find_all_configurations_fullname) {
   auto configs = ifc.findAllGlobalConfigurations(configName);
 
   std::cout << "Found configs (find_all_configurations_fullname): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
-  auto found = (std::find(configs.begin(), configs.end(), configName) != configs.end());
+  auto found = (configs.find(configName) != configs.end());
 
   BOOST_CHECK_EQUAL(found, true);
 }
@@ -246,14 +248,14 @@ BOOST_AUTO_TEST_CASE(find_all_configurations_prefix) {
   auto configs = ifc.findAllGlobalConfigurations("config*");
 
   std::cout << "Found configs (find_all_configurations_prefix): ";
-  for (auto config : configs) std::cout << config << ",";
+  for (auto const& config : configs) std::cout << config << ",";
   std::cout << "\n";
 
   BOOST_CHECK_EQUAL(configs.size(), fixture.oldConfigCount() + 1);
 
   auto configName = std::string{"config"} + std::to_string(fixture.version());
 
-  auto found = (std::find(configs.begin(), configs.end(), configName) != configs.end());
+  auto found = (configs.find(configName) != configs.end());
 
   BOOST_CHECK_EQUAL(found, true);
 }
@@ -268,11 +270,11 @@ BOOST_AUTO_TEST_CASE(list_configuration_types) {
   std::shared_ptr<ConfigurationBase> cfg1 = std::make_shared<TestConfiguration001>();
   std::shared_ptr<ConfigurationBase> cfg2 = std::make_shared<TestConfiguration002>();
 
-  auto found1 = (std::find(list.begin(), list.end(), cfg1->getConfigurationName()) != list.end());
+  auto found1 = (list.find(cfg1->getConfigurationName()) != list.end());
 
   BOOST_CHECK_EQUAL(found1, true);
 
-  auto found2 = (std::find(list.begin(), list.end(), cfg2->getConfigurationName()) != list.end());
+  auto found2 = (list.find(cfg2->getConfigurationName()) != list.end());
 
   BOOST_CHECK_EQUAL(found2, true);
 }
@@ -284,11 +286,11 @@ BOOST_AUTO_TEST_CASE(find_configuration_version) {
 
   auto list = ifc.getVersions(cfg1.get());
 
-  auto found1 = (std::find(list.begin(), list.end(), fixture.version()) != list.end());
+  auto found1 = (list.find(fixture.version()) != list.end());
 
   BOOST_CHECK_EQUAL(found1, true);
 
-  auto found2 = (std::find(list.begin(), list.end(), fixture.version() + 1) != list.end());
+  auto found2 = (list.find(fixture.version() + 1) != list.end());
 
   BOOST_CHECK_EQUAL(found2, true);
 }
@@ -304,11 +306,11 @@ BOOST_AUTO_TEST_CASE(find_configuration_version_loop) {
     list = ifc.getVersions(cfg1.get());
   }
 
-  auto found1 = (std::find(list.begin(), list.end(), fixture.version()) != list.end());
+  auto found1 = (list.find(fixture.version()) != list.end());
 
   BOOST_CHECK_EQUAL(found1, true);
 
-  auto found2 = (std::find(list.begin(), list.end(), fixture.version() + 1) != list.end());
+  auto found2 = (list.find(fixture.version() + 1) != list.end());
 
   BOOST_CHECK_EQUAL(found2, true);
 }
@@ -367,3 +369,5 @@ BOOST_AUTO_TEST_CASE(overwrite_document) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

@@ -22,7 +22,7 @@ bool ovlId::init(value_t& parent) try {
   confirm(obj.count(jsonliteral::oid) == 1);
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }
@@ -33,7 +33,7 @@ bool ovlId::newId() try {
   confirm(obj.count(jsonliteral::oid) == 1);
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }

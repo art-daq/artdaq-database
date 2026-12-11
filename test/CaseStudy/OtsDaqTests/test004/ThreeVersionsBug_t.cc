@@ -1,6 +1,8 @@
 #define BOOST_TEST_DYN_LINK
 #define BOOST_TEST_MODULE (ThreeVersionsBug test)
 
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+
 #include <boost/test/unit_test.hpp>
 
 #include <dirent.h>
@@ -19,14 +21,14 @@
 #include <thread>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+// NOLINTBEGIN(runtime/output_format)
 
 using namespace ots;
 
 struct BugTestData {
   BugTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== INVESTIGATING THREE VERSIONS BUG ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
 
@@ -50,7 +52,7 @@ struct BugTestData {
   std::string dbPath;
 };
 
-BugTestData fixture;
+BugTestData fixture;  // NOLINT
 
 std::string readFileContent(const std::string& filepath) {
   std::ifstream file(filepath);
@@ -70,11 +72,11 @@ std::vector<std::string> listJsonFiles(const std::string& dirPath) {
     return files;
   }
 
-  struct dirent* entry;
+  struct dirent* entry = nullptr;
   while ((entry = readdir(dir)) != nullptr) {
     std::string name = entry->d_name;
     if (name.size() > 5 && name.substr(name.size() - 5) == ".json" && name != "index.json") {
-      files.push_back(dirPath + "/" + name);
+      files.push_back(dirPath + "/" + name);  // NOLINT
     }
   }
   closedir(dir);
@@ -1268,3 +1270,5 @@ BOOST_AUTO_TEST_CASE(overwrite_with_identical_composition) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

@@ -10,14 +10,16 @@
 #include <stdexcept>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct ErrorHandlingTestData {
   ErrorHandlingTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== ERROR HANDLING TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -27,7 +29,7 @@ struct ErrorHandlingTestData {
   int baseVersion;
 };
 
-ErrorHandlingTestData fixture;
+ErrorHandlingTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(error_handling_test)
 
@@ -153,3 +155,5 @@ BOOST_AUTO_TEST_CASE(find_compositions_wildcard) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

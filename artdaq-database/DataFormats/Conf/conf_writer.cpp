@@ -1,4 +1,5 @@
 #include "artdaq-database/DataFormats/common.h"
+#include "artdaq-database/DataFormats/shared_literals.h"
 
 #include "artdaq-database/DataFormats/Conf/conf_writer.h"
 #include "artdaq-database/DataFormats/Conf/convertconf2json.h"
@@ -11,8 +12,8 @@
 
 #define TRACE_NAME "conf_writer.cpp"
 
-namespace fcl = artdaq::database::conf;
-namespace jsn = artdaq::database::json;
+namespace fcl = artdaq::database::conf;  // NOLINT
+namespace jsn = artdaq::database::json;  // NOLINT
 
 using artdaq::database::conf::ConfWriter;
 
@@ -26,13 +27,13 @@ bool ConfWriter::write(jsn::object_t const& json_object, std::string& out) {
 
   auto const& data_node = boost::get<jsn::object_t>(json_object.at(literal::data));
 
-  auto result = bool(false);
+  auto result = false;
   auto buffer = std::string();
 
   TLOG(13) << "write() create conf begin";
 
   for (auto const& data [[gnu::unused]] : data_node) {
-    // TODO loop over json AST and convert it to XML
+    // TODO loop over json AST and convert it to XML // NOLINT
   }
 
   TLOG(14) << "write() create conf end";

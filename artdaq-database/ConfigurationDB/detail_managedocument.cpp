@@ -1,25 +1,18 @@
 #include "artdaq-database/ConfigurationDB/common.h"
 
+#include "artdaq-database/BasicTypes/basictypes.h"
+#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
 #include "artdaq-database/ConfigurationDB/dboperation_managedocument.h"
-
 #include "artdaq-database/ConfigurationDB/shared_helper_functions.h"
+#include "artdaq-database/DataFormats/Json/json_common.h"
 #include "artdaq-database/DataFormats/shared_literals.h"
 #include "artdaq-database/SharedCommon/configuraion_api_literals.h"
-
-#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
-
-#include "artdaq-database/BasicTypes/basictypes.h"
-#include "artdaq-database/DataFormats/Json/json_common.h"
 #ifdef USE_FHICLCPP
 #include "artdaq-database/DataFormats/Fhicl/fhicl_common.h"
 #endif
-#include "artdaq-database/DataFormats/Xml/xml_common.h"
-
-#include "artdaq-database/DataFormats/shared_literals.h"
-
-#include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
-
 #include "artdaq-database/ConfigurationDB/options_operations.h"
+#include "artdaq-database/DataFormats/Xml/xml_common.h"
+#include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
 
 #include <boost/variant.hpp>
 
@@ -45,7 +38,7 @@ using cf::options::data_format_t;
 using Options = cf::ManageDocumentOperation;
 
 #ifdef USE_FHICLCPP
-using artdaq::database::basictypes::FhiclData;
+using artdaq::database::basictypes::FhiclData;  // NOLINT
 using artdaq::database::fhicl::FhiclWriter;
 #endif
 using artdaq::database::basictypes::JsonData;
@@ -183,7 +176,7 @@ void write_document(Options const& options, std::string& conf) {
   auto builder = std::unique_ptr<JSONDocumentBuilder>(nullptr);
 
   // create a json document to be inserted into the database
-  if (data.type() == typeid(JsonData)) {
+  if (data.type() == typeid(JsonData)) {  // NOLINT
     data = JSONDocument{boost::get<JsonData>(data)};
   }
 
@@ -194,9 +187,10 @@ void write_document(Options const& options, std::string& conf) {
   if (options.format() == data_format_t::fhicl) {
     TLOG(29) << "write_document: building fhicl document";
     builder = std::make_unique<JSONDocumentBuilder>(boost::get<JSONDocument>(data));
-  } else
+  } else if (options.format() != data_format_t::db && options.format() != data_format_t::gui) {
+#else
+  if (options.format() != data_format_t::db && options.format() != data_format_t::gui) {
 #endif
-      if (options.format() != data_format_t::db && options.format() != data_format_t::gui) {
     builder = std::make_unique<JSONDocumentBuilder>();
     builder->createFromData(boost::get<JSONDocument>(data));
   } else if (options.format() == data_format_t::gui) {
@@ -256,7 +250,7 @@ void write_document(Options const& options, std::string& conf) {
   }
 
   TLOG(31) << "write_document: end";
-}
+}  // NOLINT(readability/fn_size)
 
 void read_document(Options const& options, std::string& conf) {
   confirm(options.operation() == apiliteral::operation::readdocument);

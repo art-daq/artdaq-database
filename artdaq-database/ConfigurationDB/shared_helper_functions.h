@@ -9,7 +9,7 @@ namespace database {
 namespace configuration {
 namespace options {
 enum struct data_format_t { unknown, origin, json, fhicl, gui, db, xml, csv };
-}
+}  // namespace options
 
 std::string to_string(options::data_format_t const&);
 options::data_format_t to_data_format(std::string const&);

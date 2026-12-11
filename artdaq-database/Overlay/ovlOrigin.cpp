@@ -71,7 +71,7 @@ bool ovlOrigin::init(value_t& parent) try {
   confirm(obj.count(jsonliteral::rawdatalist) == 1);
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }

@@ -23,7 +23,7 @@ namespace database {
 namespace configuration {
 class Multitasker {
  public:
-  Multitasker(size_t numThreads = std::thread::hardware_concurrency() / 2);
+  explicit Multitasker(size_t numThreads = std::thread::hardware_concurrency() / 2);
   ~Multitasker();
   void addTask(const std::function<result_t()>& task);
   std::list<result_t> getResults();
@@ -36,7 +36,6 @@ class Multitasker {
   void signalStop();
   void checkSameThreadOrThrow() const;
 
- private:
   std::vector<std::thread> _threads;
   mutable std::condition_variable _condition;
   mutable std::mutex _one4all_mutex;
@@ -48,7 +47,7 @@ class Multitasker {
 };
 namespace debug {
 void Multitasker();
-}
+}  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq

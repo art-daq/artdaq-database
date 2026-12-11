@@ -18,7 +18,7 @@ struct XmlWriter final {
 
 namespace debug {
 void XmlWriter();
-}
+}  // namespace debug
 }  // namespace xml
 }  // namespace database
 }  // namespace artdaq

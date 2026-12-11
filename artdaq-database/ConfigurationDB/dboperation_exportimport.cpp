@@ -67,7 +67,7 @@ using artdaq::database::result_t;
 result_t opts::export_database(ManageDocumentOperation const& options) noexcept {
   try {
     return json::export_database(options.to_JsonData());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -109,7 +109,9 @@ result_t json::export_database(std::string const& query_payload) noexcept {
 
     auto dirname = options.sourceFileName();
 
-    std::ostringstream oss, res, err;
+    std::ostringstream oss;
+    std::ostringstream res;
+    std::ostringstream err;
 
     auto noerror_pos = err.tellp();
 
@@ -140,7 +142,7 @@ result_t json::export_database(std::string const& query_payload) noexcept {
     }
 
     return Success(res);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -148,7 +150,7 @@ result_t json::export_database(std::string const& query_payload) noexcept {
 result_t opts::import_database(ManageDocumentOperation const& options) noexcept {
   try {
     return json::import_database(options.to_JsonData());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -175,7 +177,9 @@ result_t json::import_database(std::string const& query_payload) noexcept {
 
     auto dirname = options.sourceFileName();
 
-    std::ostringstream oss, res, err;
+    std::ostringstream oss;
+    std::ostringstream res;
+    std::ostringstream err;
 
     auto noerror_pos = err.tellp();
 
@@ -212,7 +216,7 @@ result_t json::import_database(std::string const& query_payload) noexcept {
     }
 
     return Success(res);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -223,7 +227,7 @@ result_t opts::export_configuration(ManageDocumentOperation const& options) noex
 
     detail::export_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -237,7 +241,7 @@ result_t json::export_configuration(std::string const& query_payload) noexcept {
 
     detail::export_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -251,7 +255,7 @@ result_t json::import_configuration(std::string const& query_payload) noexcept {
 
     detail::import_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -262,7 +266,7 @@ result_t opts::import_configuration(ManageDocumentOperation const& options) noex
 
     detail::import_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -328,7 +332,7 @@ result_t json::write_configuration(std::string const& query_payload, std::string
     }
 
     return Success();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -427,7 +431,7 @@ result_t json::read_configuration(std::string const& query_payload, std::string&
     TLOG(20) << "read_configuration: end";
 
     return Success(tarbzip2_base64);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -435,7 +439,7 @@ result_t json::read_configuration(std::string const& query_payload, std::string&
 result_t opts::export_collection(ManageDocumentOperation const& options) noexcept {
   try {
     return json::export_collection(options.to_JsonData());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -494,7 +498,7 @@ result_t json::export_collection(std::string const& query_payload) noexcept {
     TLOG(13) << "export_collection: end";
 
     return Success(oss.str());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -502,7 +506,7 @@ result_t json::export_collection(std::string const& query_payload) noexcept {
 result_t opts::import_collection(ManageDocumentOperation const& options) noexcept {
   try {
     return json::import_collection(options.to_JsonData());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -567,7 +571,7 @@ result_t json::import_collection(std::string const& query_payload) noexcept {
     TLOG(13) << "import_collection: end";
 
     return Success(oss.str());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

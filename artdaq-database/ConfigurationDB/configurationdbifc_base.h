@@ -14,9 +14,9 @@
 
 namespace debug {
 std::string demangle(const char*);
-}
+}  // namespace debug
 
-using debug::demangle;
+using debug::demangle;  // NOLINT
 
 namespace artdaq {
 namespace database {
@@ -42,10 +42,12 @@ class MakeSerializable final {
     return writeDocumentImpl(data);
   } catch (std::exception const& e) {
     throw artdaq::database::exception("MakeSerializable::writeDocument")
-        << "Unable to write " << demangle(typeid(CONF).name()) << " into " << demangle(typeid(TYPE).name()) << "; Exception msg:" << e.what() << ".";
-  } catch (...) {
+        << "Unable to write " << demangle(typeid(CONF).name())                          // NOLINT
+        << " into " << demangle(typeid(TYPE).name()) << "; Exception msg:" << e.what()  // NOLINT
+        << ".";
+  } catch (...) {  // NOLINT
     throw artdaq::database::exception("MakeSerializable::writeDocument")
-        << "Unable to write " << demangle(typeid(CONF).name()) << " into " << demangle(typeid(TYPE).name()) << ".";
+        << "Unable to write " << demangle(typeid(CONF).name()) << " into " << demangle(typeid(TYPE).name()) << ".";  // NOLINT
   }
 
   template <class TYPE>
@@ -53,21 +55,22 @@ class MakeSerializable final {
     return readDocumentImpl(data);
   } catch (std::exception const& e) {
     throw artdaq::database::exception("MakeSerializable::readDocument")
-        << "Unable to read " << demangle(typeid(CONF).name()) << " from " << demangle(typeid(TYPE).name()) << "; Exception msg:" << e.what() << ".";
-  } catch (...) {
+        << "Unable to read " << demangle(typeid(CONF).name())                                   // NOLINT
+        << " from " << demangle(typeid(TYPE).name()) << "; Exception msg:" << e.what() << ".";  // NOLINT
+  } catch (...) {                                                                               // NOLINT
     throw artdaq::database::exception("MakeSerializable::readDocument")
-        << "Unable to read " << demangle(typeid(CONF).name()) << " from " << demangle(typeid(TYPE).name()) << ".";
+        << "Unable to read " << demangle(typeid(CONF).name()) << " from " << demangle(typeid(TYPE).name()) << ".";  // NOLINT
   }
 
   std::string configurationName() const try { return configurationNameImpl(); } catch (std::exception const& e) {
     throw artdaq::database::exception("MakeSerializable::configurationName")
-        << "Unable to get configuration name" << demangle(typeid(CONF).name()) << "; Exception msg:" << e.what() << ".";
-  } catch (...) {
+        << "Unable to get configuration name" << demangle(typeid(CONF).name()) << "; Exception msg:" << e.what() << ".";  // NOLINT
+  } catch (...) {                                                                                                         // NOLINT
     throw artdaq::database::exception("MakeSerializable::configurationName")
-        << "Unable to to get configuration name" << demangle(typeid(CONF).name()) << ".";
+        << "Unable to to get configuration name" << demangle(typeid(CONF).name()) << ".";  // NOLINT
   }
 
-  MakeSerializable(CONF conf) : _conf(conf) {};
+  explicit MakeSerializable(CONF conf) : _conf(conf) {}
 
   // defaults
   ~MakeSerializable() = default;
@@ -90,7 +93,6 @@ class MakeSerializable final {
 
   std::string configurationNameImpl() const;
 
- private:
   CONF _conf;
 };
 
@@ -148,7 +150,7 @@ class ConfigurationSerializer final {
   std::string configurationName() const noexcept try { return Serializable_t{_conf}.configurationName(); } catch (std::exception const&) {
     using configurationClazz = typename std::remove_pointer<typename std::remove_reference<CONF>::type>::type;
 
-    auto name = demangle(typeid(configurationClazz).name());
+    auto name = demangle(typeid(configurationClazz).name());  // NOLINT
 
     std::size_t found = name.find_last_of(":");
 
@@ -168,9 +170,8 @@ class ConfigurationSerializer final {
   ConfigurationSerializer& operator=(ConfigurationSerializer&&) = delete;
 
  private:
-  ConfigurationSerializer(CONF conf) : _conf(conf) {};
+  ConfigurationSerializer(CONF conf) : _conf(conf) {}  // NOLINT(runtime/explicit)
 
- private:
   CONF _conf;
 };
 

@@ -28,7 +28,7 @@ bool JsonReader::read(std::string const& in, object_t& ast) {
 
   TLOG(22) << "read() in=<" << in << ">";
 
-  auto result = bool(false);
+  auto result = false;
   object_t buffer;
 
   json_parser_grammar<std::string::const_iterator> grammar;

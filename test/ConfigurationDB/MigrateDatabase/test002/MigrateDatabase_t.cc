@@ -18,7 +18,6 @@ using namespace artdaq::database::configuration;
 
 namespace DBI = artdaq::database::filesystem;
 
-using artdaq::database::basictypes::JsonData;
 using artdaq::database::docrecord::JSONDocument;
 using artdaq::database::docrecord::JSONDocumentBuilder;
 using artdaq::database::docrecord::JSONDocumentMigrator;
@@ -120,7 +119,7 @@ int main(int argc, char* argv[]) try {
           std::cout << " -> failed\n";
 
           // Write debug file for read failure
-          write_to_file(collection_name + "_" + oid + ".failed_read.txt", "Failed to read: " + dir_iter->path().string());
+          write_to_file(collection_name + "_" + oid + ".failed_read.txt", "Failed to read: " + dir_iter->path().string());  // NOLINT
           continue;
         }
 
@@ -142,8 +141,9 @@ int main(int argc, char* argv[]) try {
         std::cerr << "Failed to import a document: " << ::debug::current_exception_diagnostic_information() << "\n";
 
         // Write debug files for migration/write failure
-        write_to_file(collection_name + "_" + oid + ".failed_migration.json",
-                      "Collection: " + collection_name + "\nOID: " + oid + "\nError: " + ::debug::current_exception_diagnostic_information());
+        write_to_file(
+            collection_name + "_" + oid + ".failed_migration.json",                                                                   // NOLINT
+            "Collection: " + collection_name + "\nOID: " + oid + "\nError: " + ::debug::current_exception_diagnostic_information());  // NOLINT
       }
     }
   }

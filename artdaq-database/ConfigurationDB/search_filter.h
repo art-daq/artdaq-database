@@ -12,11 +12,11 @@ namespace configuration {
 class filters {
  public:
   using filter_type = std::istream;
-  filter_type& filter() { return std::get<filter_type&>(filters); };
+  filter_type& filter() { return std::get<filter_type&>(filters); }
 
  private:
   std::tuple<filter_type&> filters;
-};
+}
 
 }  // namespace configuration
 }  // namespace database

@@ -1,6 +1,13 @@
 #define BOOST_TEST_DYN_LINK
 #define BOOST_TEST_MODULE (DuplicateDetection test)
 
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+#include "artdaq-database/JsonDocument/JSONDocument.h"
+
+#include "artdaq-database/ConfigurationDB/Multitasker.h"
+#include "artdaq-database/ConfigurationDB/configuration_common.h"
+#include "artdaq-database/ConfigurationDB/dispatch_common.h"
+
 #include <boost/test/unit_test.hpp>
 
 #include <cassert>
@@ -10,12 +17,7 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
-#include "artdaq-database/JsonDocument/JSONDocument.h"
-
-#include "artdaq-database/ConfigurationDB/Multitasker.h"
-#include "artdaq-database/ConfigurationDB/configuration_common.h"
-#include "artdaq-database/ConfigurationDB/dispatch_common.h"
+// NOLINTBEGIN(runtime/output_format)
 
 bool jsonContains(const std::string& json, const std::string& key, const std::string& value) {
   std::string pattern1 = "\"" + key + "\":\"" + value + "\"";
@@ -25,8 +27,8 @@ bool jsonContains(const std::string& json, const std::string& key, const std::st
 
 struct DuplicateTestData {
   DuplicateTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== DUPLICATE DETECTION TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -41,7 +43,7 @@ struct DuplicateTestData {
 
 using namespace ots;
 
-DuplicateTestData fixture;
+DuplicateTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(duplicate_detection_test)
 
@@ -197,8 +199,8 @@ BOOST_AUTO_TEST_CASE(different_composition_names_allowed) {
 
   auto configs = ifc.findAllGlobalConfigurations();
 
-  bool found1 = (std::find(configs.begin(), configs.end(), compositionName1) != configs.end());
-  bool found2 = (std::find(configs.begin(), configs.end(), compositionName2) != configs.end());
+  bool found1 = (configs.find(compositionName1) != configs.end());
+  bool found2 = (configs.find(compositionName2) != configs.end());
 
   BOOST_CHECK_EQUAL(found1, true);
   BOOST_CHECK_EQUAL(found2, true);
@@ -247,3 +249,5 @@ BOOST_AUTO_TEST_CASE(composition_different_members_allowed) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

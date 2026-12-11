@@ -34,7 +34,7 @@ namespace debug {
 void ManageConfigs();
 namespace detail {
 void ManageConfigs();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

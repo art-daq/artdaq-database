@@ -34,7 +34,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, UconDB>::readDocument(JS
 
   try {
     filter_document = arg.findChildDocument(jsonliteral::filter);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(13) << "UconDB::readDocument() No filter was found.";
   }
 
@@ -42,7 +42,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, UconDB>::readDocument(JS
 
   try {
     collection_name = filter_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(13) << "UconDB::readDocument() Filter must have the collection element.";
   }
 
@@ -77,7 +77,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, UconDB>::readDocument(JS
 
     try {
       oids.push_back(unwrap(id).value_as<std::string>(jsonliteral::oid));
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
     try {
@@ -85,10 +85,10 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, UconDB>::readDocument(JS
       for (auto& oidval : oidvals) {
         oids.push_back(unwrap(oidval).value_as<std::string>(jsonliteral::oid));
       }
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     auto filter_json = filter_document.to_string();
     TLOG(13) << "UconDB::readDocument() invalid filter_json=<" << filter_json << ">.";
   }
@@ -117,7 +117,7 @@ object_id_t StorageProvider<JSONDocument, UconDB>::writeDocument(JSONDocument co
 
   try {
     filter_document = arg.findChildDocument(jsonliteral::filter);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "UconDB::writeDocument() No filter was found.";
   }
 
@@ -125,14 +125,14 @@ object_id_t StorageProvider<JSONDocument, UconDB>::writeDocument(JSONDocument co
 
   try {
     collection_name = user_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "UconDB::writeDocument() User document must have the collection element.";
   }
 
   if (collection_name.empty()) {
     try {
       collection_name = filter_document.findChild(jsonliteral::collection).value();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(14) << "UconDB::writeDocument() Filter should have the collection element.";
     }
   }
@@ -162,7 +162,7 @@ object_id_t StorageProvider<JSONDocument, UconDB>::writeDocument(JSONDocument co
     oid = extract_oid(oid_json);
   //  isNew = false;
     TLOG(14) << "UconDB::writeDocument() Using provided oid=<" << oid << ">";
-  } catch (...) {
+  } catch (...) { // NOLINT
   }
 #endif
 

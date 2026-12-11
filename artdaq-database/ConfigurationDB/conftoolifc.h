@@ -21,7 +21,7 @@ namespace database {
 std::string expand_environment_variables(const std::string& var);
 
 template <typename OPTS>
-result_t conftool_impl(std::unique_ptr<OPTS>& options, int argc, char* argv[]) {
+result_t conftool_impl(std::unique_ptr<OPTS>& options, int argc, char* argv[]) {  // NOLINT
   db::set_default_locale();
 
   auto desc = options->makeProgramOptions();
@@ -32,24 +32,25 @@ result_t conftool_impl(std::unique_ptr<OPTS>& options, int argc, char* argv[]) {
     bpo::store(bpo::command_line_parser(argc, argv).options(desc).run(), vm);
     bpo::notify(vm);
   } catch (bpo::error const& e) {
-    std::cerr << "Exception from command line processing in " << options->processName() << ": " << e.what() << "\n";
+    std::cerr << "Exception from command line processing in " << options->processName() << ": " << e.what() << "\n";  // NOLINT(runtime/output_format)
     return Failure("process_exit_code::INVALID_ARGUMENT");
   }
 
   if (vm.count("help")) {
-    std::cerr << desc << std::endl;
+    std::cerr << desc << std::endl;  // NOLINT(runtime/output_format)
     return Success("process_exit_code::HELP");
   }
 
   auto exit_code = options->readProgramOptions(vm);
   if (exit_code != process_exit_code::SUCCESS) {
-    std::cerr << desc << std::endl;
+    std::cerr << desc << std::endl;  // NOLINT(runtime/output_format)
     return Failure("process_exit_code::"s + std::to_string(exit_code));
   }
 
   if (options->operation().compare(apiliteral::operation::readdocument) == 0 ||
       options->operation().compare(apiliteral::operation::readconfiguration) == 0) {
     if (!vm.count(apiliteral::option::result)) {
+      // NOLINTNEXTLINE(runtime/output_format)
       std::cerr << "Exception from command line processing in " << options->processName() << ": no result file name given.\n"
                 << "For usage and an options list, please do '" << options->processName() << " --help"
                 << "'.\n";
@@ -67,7 +68,7 @@ result_t conftool_impl(std::unique_ptr<OPTS>& options, int argc, char* argv[]) {
   auto options_string = options->to_string();
   auto test_document = std::string{};
 
-  using namespace artdaq::database::configuration::json;
+  using namespace artdaq::database::configuration::json;  // NOLINT
 
   cf::registerOperation<cf::opsig_str_rstr_t, cf::opsig_str_rstr_t::FP, std::string const&, std::string&>(
       apiliteral::operation::readdocument, read_document, options_string, test_document);
@@ -130,11 +131,11 @@ result_t conftool_impl(std::unique_ptr<OPTS>& options, int argc, char* argv[]) {
     cf::registerOperation<cf::opsig_strstr_t, cf::opsig_strstr_t::FP, std::string const&, std::string const&>(
         apiliteral::operation::writeconfiguration, write_configuration, options_string, test_document);
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   if (cf::getOperations().count(options->operation()) == 0) {
-    std::cerr << "Unsupported operation \"" << options->operation() << "\"\n";
+    std::cerr << "Unsupported operation \"" << options->operation() << "\"\n";  // NOLINT(runtime/output_format)
     return Failure("Unsupported operation "s + options->operation());
   }
 

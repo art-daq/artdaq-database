@@ -9,14 +9,16 @@
 #include <set>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct MergeOverwriteTestData {
   MergeOverwriteTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== MERGE-BASED OVERWRITE TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n";
   }
@@ -48,7 +50,7 @@ struct MergeOverwriteTestData {
   int baseVersion;
 };
 
-MergeOverwriteTestData fixture;
+MergeOverwriteTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(merge_overwrite_test)
 
@@ -434,3 +436,5 @@ BOOST_AUTO_TEST_CASE(multiple_overwrites_integrity) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

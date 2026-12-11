@@ -10,7 +10,6 @@
 #include "artdaq-database/StorageProviders/MongoDB/provider_mongodb.h"
 
 #include "artdaq-database/DataFormats/Json/json_reader.h"
-#include "artdaq-database/DataFormats/common/helper_functions.h"
 #include "artdaq-database/DataFormats/shared_literals.h"
 
 #include <libgen.h>
@@ -101,14 +100,14 @@ int main(int argc, char* argv[]) try {
 
   auto to_collection_name = [](std::string const& file_path_str) -> std::string {
     auto file_path_copy = std::string{file_path_str.c_str()};
-    char* file_path = (char*)(file_path_copy.c_str());
+    char* file_path = (char*)(file_path_copy.c_str());  // NOLINT
     auto names = std::list<std::string>{};
-    names.push_front(basename(file_path));
+    names.emplace_front(basename(file_path));
     char* parent = dirname(file_path);
-    names.push_front(basename(parent));
+    names.emplace_front(basename(parent));
 
     //  parent = dirname(parent);
-    //  names.push_front(basename(parent));
+    //  names.emplace_front(basename(parent));
 
     std::ostringstream oss;
     for (auto const& name : names) oss << name << ".";
@@ -155,7 +154,7 @@ int write_document_file(Options const& options, std::string const& file_src_name
                            .append("-")
                            .append(options.operation())
                            .append("-")
-                           .append(basename((char*)file_src_name.c_str()))
+                           .append(basename((char*)file_src_name.c_str()))  // NOLINT
                            .append(".txt");
 
   db::write_buffer_to_file(result.second, file_out_name);
@@ -173,7 +172,7 @@ std::vector<std::string> list_files(std::string const& path) {
   files.reserve(1024);
 
   for (auto& entry : boost::make_iterator_range(boost::filesystem::directory_iterator(path), {})) {
-    if (boost::filesystem::is_regular(entry))
+    if (boost::filesystem::is_regular_file(entry))
       files.push_back(entry.path().string());
     else if (boost::filesystem::is_directory(entry.path())) {
       auto suddir_list = list_files(entry.path().string());

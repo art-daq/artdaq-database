@@ -25,7 +25,7 @@ namespace debug {
 void FindCompositions();
 namespace detail {
 void FindCompositions();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

@@ -13,7 +13,7 @@ namespace database {
 namespace configuration {
 namespace json {
 void enable_trace();
-}
+}  // namespace json
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq

@@ -1,6 +1,3 @@
-#include <memory>
-#include <string>
-#include <utility>
 
 #include "artdaq-database/ConfigurationDB/common.h"
 
@@ -14,6 +11,10 @@
 
 #include "artdaq-database/DataFormats/Json/json_reader.h"
 #include "artdaq-database/DataFormats/Json/json_writer.h"
+
+#include <memory>
+#include <string>
+#include <utility>
 
 #ifdef TRACE_NAME
 #undef TRACE_NAME
@@ -72,7 +73,7 @@ bpo::options_description BulkOperations::makeProgramOptions() const {
 
 int BulkOperations::readProgramOptions(bpo::variables_map const& vm) {
   if (vm.count("help") != 0u) {
-    std::cout << makeProgramOptions() << "\n";
+    std::cout << makeProgramOptions() << "\n";  // NOLINT(runtime/output_format)
     return process_exit_code::HELP;
   }
 

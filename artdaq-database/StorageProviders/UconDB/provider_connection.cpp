@@ -32,7 +32,7 @@ DBConfig::DBConfig(const std::string& uri_) : uri{uri_} { confirm(!uri_.empty())
 
 std::string& UconDB::connection() { return _connection; }
 
-long UconDB::timeout() const { return 5; }
+long UconDB::timeout() const { return 5; }  // NOLINT
 std::string const& UconDB::authentication() const { return _userpass; }
 
 UconDB::UconDB(DBConfig config, PassKeyIdiom const& /*unused*/)

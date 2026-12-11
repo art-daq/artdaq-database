@@ -78,7 +78,7 @@ bool XmlWriter::write(jsn::object_t const& json_object, std::string& out) {
   } catch (std::exception const& e) {
     TLOG(12) << "read() Caught exception message=" << e.what();
 
-    std::cerr << "Caught exception message=" << e.what() << "\n";
+    std::cerr << "Caught exception message=" << e.what() << "\n";  // NOLINT(runtime/output_format)
     throw;
   }
 }

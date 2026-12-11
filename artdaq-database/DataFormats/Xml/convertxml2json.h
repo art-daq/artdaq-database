@@ -18,7 +18,7 @@ struct json2xml final {};
 
 namespace debug {
 void Xml2Json();
-}
+}  // namespace debug
 }  // namespace xmljson
 }  // namespace database
 }  // namespace artdaq

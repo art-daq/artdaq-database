@@ -15,7 +15,6 @@
 
 using namespace artdaq::database::configuration;
 using artdaq::database::result_t;
-namespace cf = artdaq::database::configuration;
 namespace cfd = artdaq::database::configuration::debug;
 
 inline std::string PointerToHexString(const void* ptr) {
@@ -73,7 +72,7 @@ void Multitasker::addTask(const std::function<result_t()>& task) {
       TLOG(TLVL_ERROR) << "Submitting more tasks is not allowed after the stop request has been received.";
       throw std::runtime_error("Submitting more tasks is not allowed after the stop request has been received.");
     }
-    _tasks.push(std::move(task));
+    _tasks.push(std::move(task));  // NOLINT
     _totalTasks++;
   }
 
@@ -212,7 +211,7 @@ void Multitasker::workerThread() {
         _results.emplace_back(false, e.what());
       }
       _condition.notify_all();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - startTime);
       TLOG(TLVL_ERROR) << "Unknown exception; thread=" << this_thread_id << ", elapsed time " << duration.count() << " ms.";
       {

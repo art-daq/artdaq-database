@@ -15,12 +15,12 @@ namespace json {
 namespace literal = artdaq::database::dataformats::literal;
 
 struct value_crt {
-  value_crt(value_t const& val) : value{val} {}
+  explicit value_crt(value_t const& val) : value{val} {}
   value_t const& value;
 };
 
 struct value_rt {
-  value_rt(value_t& val) : value{val} {}
+  explicit value_rt(value_t& val) : value{val} {}
   value_t& value;
 };
 
@@ -54,12 +54,12 @@ class json_node_t final {
 
  public:
   template <typename T>
-  json_node_t(T& t) : _any{json_any_ref_t{t}} {}
+  json_node_t(T& t) : _any{json_any_ref_t{t}} {}  // NOLINT(runtime/explicit)
 
   template <typename T>
-  json_node_t(T const& t) : _any{json_any_cref_t{t}} {}
+  json_node_t(T const& t) : _any{json_any_cref_t{t}} {}  // NOLINT(runtime/explicit)
 
-  json_node_t(bool b) : _any{b} {}
+  json_node_t(bool b) : _any{b} {}  // NOLINT(runtime/explicit)
 
   template <typename T>
   static json_node_t make_json_node(T const&);
@@ -100,7 +100,7 @@ class json_node_t final {
 
   template <typename T, typename O>
   T& makeChild(O const& o) try {
-    using namespace artdaq::database::sharedtypes;
+    using namespace artdaq::database::sharedtypes;  // NOLINT
 
     confirm(type() == type_t::OBJECT || type() == type_t::ARRAY);
 
@@ -111,36 +111,36 @@ class json_node_t final {
              << ">";
 
     if (type() == type_t::OBJECT) {
-      object_t& object = value_as<object_t>();
+      auto& object = value_as<object_t>();
       object.push_back(data_t{node_name, T{}});
 
       return unwrap(object.back().value).value_as<T>();
     } else if (type() == type_t::ARRAY) {
-      array_t& array = value_as<array_t>();
+      auto& array = value_as<array_t>();
       array.push_back(T{});
 
       return unwrap(array.back()).value_as<T>();
     }
 
     throw runtime_error("json_node_t") << "Value was not created";
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(26) << "json_node_t() makeChild() failed";
     throw;
   }
 
   template <typename T, typename O>
   T& makeChildOfChildren(O const& o) try {
-    using namespace artdaq::database::sharedtypes;
+    using namespace artdaq::database::sharedtypes;  // NOLINT
 
     confirm(type() == type_t::OBJECT || type() == type_t::ARRAY);
     TLOG(26) << "json_node_t() makeChildOfChildren() node_name=<children>";
 
-    object_t& object = value_as<object_t>();
+    auto& object = value_as<object_t>();
 
     if (object.count(literal::children) == 0) object[literal::children] = object_t();
 
     return json_node_t{unwrap(object.at(literal::children)).value_as<object_t>()}.makeChild<T, O>(o);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(26) << "json_node_t() makeChildOfChildren() failed";
     throw;
   }
@@ -148,11 +148,11 @@ class json_node_t final {
   type_t type() const {
     confirm(!_any.empty());
 
-    if (_any.which() == 0)
+    if (_any.which() == 0) {
       return boost::apply_visitor(type_visitor(), boost::get<json_any_ref_t>(_any));
-    else if (_any.which() == 1)
+    } else if (_any.which() == 1) {
       return boost::apply_visitor(type_visitor(), boost::get<json_any_cref_t>(_any));
-    else {
+    } else {
       return type_t::NOTSET;
     }
   }
@@ -232,7 +232,6 @@ class metadata_node_t final {
  private:
   std::string _string_value_of(std::string const&) const;
 
- private:
   json_node_t const& _node;
 };
 
@@ -253,7 +252,7 @@ class gui_node_t final {
 
 template <typename A>
 struct jcunwrapper {
-  jcunwrapper(A& a) : any{a} {}
+  explicit jcunwrapper(A& a) : any{a} {}
 
   operator object_t const&() { return boost::get<object_t const&>(any); }
 
@@ -273,7 +272,7 @@ jcunwrapper<A> jcunwrap(A& any) {
 
 namespace debug {
 void JSON2GUIJSON();
-}
+}  // namespace debug
 }  // namespace json
 bool json_db_to_gui(std::string const&, std::string&);
 bool json_gui_to_db(std::string const&, std::string&);

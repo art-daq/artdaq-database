@@ -53,7 +53,7 @@ result_t json::add_version_alias(std::string const& query_payload) noexcept {
     detail::add_version_alias(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -72,7 +72,7 @@ result_t json::remove_version_alias(std::string const& query_payload) noexcept {
     detail::remove_version_alias(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -91,7 +91,7 @@ result_t json::find_version_aliases(std::string const& query_payload) noexcept {
     detail::find_version_aliases(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

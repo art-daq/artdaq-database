@@ -18,7 +18,7 @@ struct XmlReader final {
 
 namespace debug {
 void XmlReader();
-}
+}  // namespace debug
 }  // namespace xml
 }  // namespace database
 }  // namespace artdaq

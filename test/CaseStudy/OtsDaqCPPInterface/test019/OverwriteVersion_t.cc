@@ -9,14 +9,16 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct OverwriteVersionTestData {
   OverwriteVersionTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== OVERWRITE VERSION TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -26,7 +28,7 @@ struct OverwriteVersionTestData {
   int baseVersion;
 };
 
-OverwriteVersionTestData fixture;
+OverwriteVersionTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(overwrite_version_test)
 
@@ -196,7 +198,7 @@ BOOST_AUTO_TEST_CASE(multiple_overwrites_work) {
 
   std::cout << "Step 6: Verifying only one version exists\n";
   auto versions = ifc.getVersions(cfg.get());
-  auto count = std::count(versions.begin(), versions.end(), testVersion);
+  auto count = versions.count(testVersion);
   BOOST_CHECK_EQUAL(count, 1);
   std::cout << "  Verified: Version " << testVersion << " appears exactly once\n";
 }
@@ -284,3 +286,5 @@ BOOST_AUTO_TEST_CASE(overwrite_different_config_types_independent) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

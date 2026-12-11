@@ -38,17 +38,11 @@ std::string db::timestamp() {
 
 std::string db::to_string(std::chrono::system_clock::time_point const& tp) {
   std::time_t time = std::chrono::system_clock::to_time_t(tp);
-  char buff[40];
+  char buff[40];  // NOLINT
   std::strftime(buff, sizeof(buff), apiliteral::timestamp_format, std::localtime(&time));
   auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(tp.time_since_epoch()).count() % 1000;
 
-#ifndef __clang__
-#define FORMAT_DURATION_MILLISECONDS "%03ld"
-#else  //__clang__
-#define FORMAT_DURATION_MILLISECONDS "%03lld"
-#endif  //__clang__
-
-  snprintf(buff + 30, 5, FORMAT_DURATION_MILLISECONDS, milliseconds);
+  snprintf(buff + 30, 5, "%03ld", milliseconds);  // NOLINT
 
   // We know that we're only copying 3 out of 9 potential bytes, it's okay...
 #ifndef __clang__
@@ -75,7 +69,7 @@ std::chrono::system_clock::time_point db::to_timepoint(std::string const& strtim
   }
 
   auto timeinfo = std::tm();
-  auto milliseconds = std::chrono::milliseconds(atoi(strtime.substr(20, 3).c_str()));
+  auto milliseconds = std::chrono::milliseconds(atoi(strtime.substr(20, 3).c_str()));  // NOLINT
 
   auto tmptime = strtime;
   tmptime.at(20) = '0';
@@ -138,7 +132,7 @@ std::string db::quoted_(std::string const& text, const char qchar) {
 
 std::string db::bool_(bool value) { return (value ? "true" : "false"); }
 
-std::string db::operator"" _quoted(const char* text, std::size_t /*unused*/) { return "\"" + std::string(text) + "\""; }
+std::string db::operator""_quoted(const char* text, std::size_t /*unused*/) { return "\"" + std::string(text) + "\""; }
 
 std::string db::debrace(std::string s) {
   if (s[0] == '{' && s[s.length() - 1] == '}') {
@@ -231,7 +225,7 @@ std::string db::to_json(std::string const& key, std::string const& value) {
 
 std::string db::expand_environment_variables(const std::string& var) {
   wordexp_t p;
-  char** w;
+  char** w = nullptr;
 
   ::wordexp(var.c_str(), &p, 0);
 
@@ -325,7 +319,8 @@ std::string db::replace_all(std::string const& source, std::string const& match,
   auto match_len = match.size();
   retValue.reserve(match_len);
 
-  std::size_t last, first = 0;
+  std::size_t last = 0;
+  std::size_t first = 0;
 
   while (std::string::npos != (last = source.find(match, first))) {
     retValue.append(source, first, last - first);

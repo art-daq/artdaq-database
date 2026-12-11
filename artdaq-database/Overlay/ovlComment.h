@@ -11,7 +11,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 class ovlComment final : public ovlKeyValue {
  public:

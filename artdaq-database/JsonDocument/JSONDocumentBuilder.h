@@ -25,7 +25,7 @@ using artdaq::database::overlay::ovlDatabaseRecordUPtr_t;
 class JSONDocumentBuilder final {
  public:
   JSONDocumentBuilder();
-  JSONDocumentBuilder(JSONDocument);
+  explicit JSONDocumentBuilder(JSONDocument);
 
   JSONDocumentBuilder& createFromData(JSONDocument);
   JSONDocumentBuilder& addAlias(JSONDocument const&);
@@ -60,7 +60,7 @@ class JSONDocumentBuilder final {
 
   result_t comapreUsingOverlays(JSONDocumentBuilder const&) const;
 
-  result_t operator==(JSONDocumentBuilder const& other) const { return comapreUsingOverlays(other); };
+  result_t operator==(JSONDocumentBuilder const& other) const { return comapreUsingOverlays(other); }
 
   // defaults
   ~JSONDocumentBuilder() = default;
@@ -86,7 +86,6 @@ class JSONDocumentBuilder final {
   result_t SaveUndo();
   result_t CallUndo() noexcept;
 
- private:
   JSONDocument _document;
   ovlDatabaseRecordUPtr_t _overlay;
   bool _initOK;
@@ -111,7 +110,7 @@ JSONDocument toJSONDocument(T const&);
 
 namespace debug {
 void JSONDocumentBuilder();
-}
+}  // namespace debug
 
 std::ostream& operator<<(std::ostream&, JSONDocumentBuilder const&);
 

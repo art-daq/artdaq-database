@@ -36,7 +36,7 @@ namespace debug {
 void ManageAliases();
 namespace detail {
 void ManageAliases();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

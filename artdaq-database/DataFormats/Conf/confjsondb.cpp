@@ -1,4 +1,5 @@
 #include "artdaq-database/DataFormats/common.h"
+#include "artdaq-database/DataFormats/shared_literals.h"
 
 #include "artdaq-database/DataFormats/Conf/conf_common.h"
 #include "artdaq-database/DataFormats/Json/json_common.h"
@@ -15,7 +16,7 @@ namespace artdaq {
 namespace database {
 namespace confjson {
 
-namespace fcl = artdaq::database::conf;
+namespace fcl = artdaq::database::conf;  // NOLINT
 namespace jsn = artdaq::database::json;
 
 using artdaq::database::json::JsonReader;

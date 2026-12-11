@@ -5,9 +5,9 @@
 
 #include <string>
 
-using artdaq::database::json::array_t;
-using artdaq::database::json::object_t;
-using artdaq::database::json::value_t;
+using artdaq::database::json::array_t;   // NOLINT
+using artdaq::database::json::object_t;  // NOLINT
+using artdaq::database::json::value_t;   // NOLINT
 
 namespace artdaq {
 namespace database {
@@ -40,7 +40,7 @@ T& unwrapper<value_t>::value_as(std::string const& name) try {
   auto& o = boost::get<object_t>(any);
   auto& v = o.at(name);
   return boost::get<T>(v);
-} catch (...) {
+} catch (...) {  // NOLINT
   throw;
 }
 
@@ -52,7 +52,7 @@ T& unwrapper<const value_t>::value_as(std::string const& name) try {
   auto const& o = boost::get<const object_t>(any);
   auto const& v = o.at(name);
   return boost::get<T>(v);
-} catch (...) {
+} catch (...) {  // NOLINT
   throw;
 }
 
@@ -60,7 +60,7 @@ template <>
 template <typename T>
 T& unwrapper<value_t>::value_as() try {
   return boost::get<T>(any);
-} catch (...) {
+} catch (...) {  // NOLINT
   throw;
 }
 
@@ -69,7 +69,7 @@ template <typename T>
 T& unwrapper<const value_t>::value_as() try {
   static_assert(std::is_const<T>(), "Template argument T is not a const-qualified type.");
   return boost::get<T>(any);
-} catch (...) {
+} catch (...) {  // NOLINT
   throw;
 }
 

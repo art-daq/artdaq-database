@@ -1,14 +1,15 @@
+
+
+#include "artdaq-database/JsonDocument/JSONDocument.h"
+#include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
+#include "artdaq-database/Overlay/JSONDocumentOverlay.h"
+
+#include <boost/program_options.hpp>
 #include <fstream>
 #include <iostream>
 #include <memory>
 #include <streambuf>
 #include <string>
-
-#include "artdaq-database/JsonDocument/JSONDocument.h"
-#include "artdaq-database/Overlay/JSONDocumentOverlay.h"
-
-#include <boost/program_options.hpp>
-#include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
 
 namespace bpo = boost::program_options;
 using artdaq::database::docrecord::JSONDocument;

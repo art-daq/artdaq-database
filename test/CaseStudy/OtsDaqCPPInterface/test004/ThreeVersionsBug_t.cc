@@ -7,14 +7,16 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct BugTestData {
   BugTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== INVESTIGATING THREE VERSIONS BUG ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -24,7 +26,7 @@ struct BugTestData {
   int baseVersion;
 };
 
-BugTestData fixture;
+BugTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(three_versions_bug_test)
 
@@ -176,3 +178,5 @@ BOOST_AUTO_TEST_CASE(map_interface_prevents_duplicates) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

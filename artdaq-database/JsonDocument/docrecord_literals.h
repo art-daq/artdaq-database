@@ -42,7 +42,7 @@ constexpr auto entities = "entities";
 constexpr auto entities_name = "entities.name";
 
 constexpr auto document_root = "root";
-}
+} // namespace literal
 
 #endif
 

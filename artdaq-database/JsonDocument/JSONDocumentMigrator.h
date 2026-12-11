@@ -10,7 +10,7 @@ namespace docrecord {
 
 class JSONDocumentMigrator final {
  public:
-  JSONDocumentMigrator(JSONDocument&);
+  explicit JSONDocumentMigrator(JSONDocument&);
   operator JSONDocument();
 
   // defaults
@@ -29,7 +29,7 @@ class JSONDocumentMigrator final {
 
 namespace debug {
 void JSONDocumentMigrator();
-}
+}  // namespace debug
 
 }  // namespace docrecord
 }  // namespace database

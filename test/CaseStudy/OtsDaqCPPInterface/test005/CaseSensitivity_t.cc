@@ -9,14 +9,16 @@
 #include <set>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct CaseSensitivityTestData {
   CaseSensitivityTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== CASE SENSITIVITY VERIFICATION TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -26,7 +28,7 @@ struct CaseSensitivityTestData {
   int baseVersion;
 };
 
-CaseSensitivityTestData fixture;
+CaseSensitivityTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(case_sensitivity_test)
 
@@ -292,3 +294,5 @@ BOOST_AUTO_TEST_CASE(case_sensitive_reverse_lookup) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

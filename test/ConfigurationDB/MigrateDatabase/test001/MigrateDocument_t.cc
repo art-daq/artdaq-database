@@ -165,7 +165,8 @@ bool test_migratev1v2(std::string const& source, std::string const& compare, std
 
   // Write debug files
   std::string test_number = extract_test_number(source_filename);
-  std::ostringstream returned_stream, expected_stream;
+  std::ostringstream returned_stream;
+  std::ostringstream expected_stream;
   returned_stream << returned;
   expected_stream << expected;
   write_to_file("test" + test_number + ".output.json", returned_stream.str());

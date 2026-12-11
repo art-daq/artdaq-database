@@ -20,7 +20,7 @@ bool JsonWriter::write(object_t const& ast, std::string& out) {
   confirm(!ast.empty());
   TLOG(21) << "write() begin ";
 
-  auto result = bool(false);
+  auto result = false;
   auto buffer = std::string();
   buffer.reserve(10000);
 

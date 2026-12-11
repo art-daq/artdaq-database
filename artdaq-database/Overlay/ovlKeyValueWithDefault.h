@@ -8,7 +8,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 using artdaq::database::sharedtypes::unwrap;
 
 template <std::uint32_t mask>
@@ -26,7 +26,6 @@ class ovlKeyValueWithDefault : public ovlKeyValue {
  private:
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
 };
 
@@ -43,7 +42,7 @@ bool ovlKeyValueWithDefault<mask>::init(value_t& parent) try {
   confirm(obj.count(key()) == 1);
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }

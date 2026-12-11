@@ -22,7 +22,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, FileSystemDB>::readDocum
 
   try {
     filter_document = arg.findChildDocument(jsonliteral::filter);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(13) << "FileSystemDB::readDocument() No filter was found.";
   }
 
@@ -30,7 +30,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, FileSystemDB>::readDocum
 
   try {
     collection_name = filter_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(13) << "FileSystemDB::readDocument() Filter must have the collection element.";
   }
 
@@ -86,7 +86,7 @@ object_id_t StorageProvider<JSONDocument, FileSystemDB>::writeDocument(JSONDocum
 
   try {
     filter_document = arg.findChildDocument(jsonliteral::filter);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "FileSystemDB::writeDocument() No filter was found.";
   }
 
@@ -94,14 +94,14 @@ object_id_t StorageProvider<JSONDocument, FileSystemDB>::writeDocument(JSONDocum
 
   try {
     collection_name = user_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "FileSystemDB::writeDocument() User document must have the collection element.";
   }
 
   if (collection_name.empty()) {
     try {
       collection_name = filter_document.findChild(jsonliteral::collection).value();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(14) << "FileSystemDB::writeDocument() Filter should have the collection element.";
     }
   }
@@ -124,7 +124,7 @@ object_id_t StorageProvider<JSONDocument, FileSystemDB>::writeDocument(JSONDocum
     oid = extract_oid(oid_json);
     isNew = false;
     TLOG(14) << "FileSystemDB::writeDocument() Using provided oid=<" << oid << ">";
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   if (oid == object_id_t{ouid_invalid}) {
@@ -164,7 +164,7 @@ object_id_t StorageProvider<JSONDocument, FileSystemDB>::writeDocument(JSONDocum
         auto entity_item = JSONDocument::value_at(entities_doc, 0);
         auto entity_json = JSONDocument{entity_item};
         entity_value = entity_json.findChild(jsonliteral::name).value();
-      } catch (...) {
+      } catch (...) {  // NOLINT
         TLOG(14) << "FileSystemDB::writeDocument() Could not extract entity name";
       }
 
@@ -192,7 +192,7 @@ object_id_t StorageProvider<JSONDocument, FileSystemDB>::writeDocument(JSONDocum
       TLOG(14) << "FileSystemDB::writeDocument() No duplicate found, proceeding with write";
     } catch (runtime_error const&) {
       throw;
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(14) << "FileSystemDB::writeDocument() Could not check for semantic duplicates, proceeding with write";
     }
   }

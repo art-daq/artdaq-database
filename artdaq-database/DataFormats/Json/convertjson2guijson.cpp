@@ -54,7 +54,7 @@ json_node_t metadata_node_t::child(std::string const& name) const {
     object_t child = jcunwrap(value_table.at(name));
     TLOG(22) << "json_db_to_gui() metadata node was found, name=<" << name << ">";
     return {child};
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
@@ -63,7 +63,7 @@ json_node_t metadata_node_t::child(std::string const& name) const {
     TLOG(23) << "json_db_to_gui() metadata node was found, name=<" << name << ">";
 
     return {child};
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   TLOG(24) << "json_db_to_gui() metadata node was not found, name=<" << name << ">";
@@ -99,14 +99,14 @@ bool artdaq::database::json_db_to_gui(std::string const& db_json, std::string& g
 
     try {
       guiAST[literal::changelog] = unwrap(dbAST).value_as<std::string>(literal::changelog);
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(27) << "json_db_to_gui() No changelog in dbAST";
     }
 
     auto& doc_node = unwrap(dbAST).value_as<object_t>(literal::document);
     doc_node[literal::converted] = object_t{};
     unwrap(doc_node).value_as<object_t>(literal::converted).swap(guiAST);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(28) << "json_db_to_gui() Uncaught exception:" << ::debug::current_exception_diagnostic_information();
 
     throw;
@@ -165,11 +165,11 @@ void db2gui::operator()(json_node_t& gui_node) const {
 
       auto type_name = std::string(literal::unknown);
 
-      if (value.type() == typeid(const object_t)) {
+      if (value.type() == typeid(const object_t)) {  // NOLINT
         type_name = std::string(literal::table);
         auto object_node = json_node_t{object};
         db2gui{{value}, _metadata_node}(object_node);
-      } else if (value.type() == typeid(const array_t)) {
+      } else if (value.type() == typeid(const array_t)) {  // NOLINT
         type_name = std::string(literal::sequence);
         auto array_node = json_node_t{object};
         db2gui{{value}, (metadata_node.hasMetadata() ? _metadata_node : json_node_t{false})}(array_node);
@@ -214,7 +214,7 @@ void db2gui::operator()(json_node_t& gui_node) const {
 
         for (value_t const& value : data_node.value<array_t>()) {
           TLOG(41) << "json_db_to_gui() operator() switch ARRAY child value=" << boost::apply_visitor(print_visitor(), value);
-          auto datakey = std::to_string(idx++);
+          auto datakey = std::to_string(idx++);  // NOLINT
           auto data = data_t::make(datakey, value);
           db2gui{{data}, (metadata_node.hasMetadata() ? metadata_node.child(datakey) : json_node_t{false})}(array_node);
         }
@@ -296,7 +296,7 @@ bool artdaq::database::json_gui_to_db(std::string const& gui_json, std::string& 
       auto changelog_node = unwrap(converted.at(literal::changelog)).value_as<std::string>();
       TLOG(49) << "json_gui_to_db() Found changelog in guiAST <" << changelog_node << ">";
       guiAST[literal::changelog] = value_t{changelog_node};
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(50) << "json_gui_to_db() No changelog in guiAST";
     }
 
@@ -304,7 +304,7 @@ bool artdaq::database::json_gui_to_db(std::string const& gui_json, std::string& 
     unwrap(gui_document).value_as<object_t>(literal::metadata).swap(metadata);
     unwrap(gui_document).value_as<object_t>(literal::converted) = object_t{};
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(51) << "json_gui_to_db() Uncaught exception:" << ::debug::current_exception_diagnostic_information();
     throw;
   }
@@ -341,7 +341,7 @@ void gui2db::operator()(json_node_t& data_node [[gnu::unused]], json_node_t& met
       for (value_t const& value : gui_node.value<array_t>()) {
         TLOG(57) << "json_gui_to_db() operator() switch ARRAY child value=" << boost::apply_visitor(print_visitor(), value);
 
-        if (value.type() == typeid(object_t)) {
+        if (value.type() == typeid(object_t)) {  // NOLINT
           object_t child = jcunwrap(value);
 
           if (child.count(literal::type) == 0) {
@@ -353,7 +353,7 @@ void gui2db::operator()(json_node_t& data_node [[gnu::unused]], json_node_t& met
 
           if (type_name == literal::table && child.count(literal::value) == 1 && child.count(literal::children) == 0) {
             type_name = std::string{literal::string};
-          };
+          }
 
           // auto const& node_name = unwrap( child ).value_as<const std::string>(
           // literal::name );
@@ -371,7 +371,7 @@ void gui2db::operator()(json_node_t& data_node [[gnu::unused]], json_node_t& met
             try {
               children_metadata.value_as<object_t>()[literal::annotation] =
                   artdaq::database::annotate(unwrap(child).value_as<const std::string>(literal::annotation));
-            } catch (...) {
+            } catch (...) {  // NOLINT
               children_metadata.value_as<object_t>()[literal::annotation] = std::string{apiliteral::nullstring};
             }
 
@@ -415,7 +415,7 @@ void gui2db::operator()(json_node_t& data_node [[gnu::unused]], json_node_t& met
               data_node.value_as<object_t>().push_back(data_t{node_name, child_value});
             }
           }
-        } else if (value.type() == typeid(array_t)) {
+        } else if (value.type() == typeid(array_t)) {  // NOLINT
           data_node.value_as<array_t>().push_back(value);
         } else {
           data_node.value_as<array_t>().push_back(value);

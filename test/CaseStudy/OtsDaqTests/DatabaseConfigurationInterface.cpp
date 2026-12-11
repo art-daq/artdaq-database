@@ -96,7 +96,7 @@ std::set<int> DatabaseConfigurationInterface::getVersions(const ConfigurationBas
   auto to_set = [](auto const& inputList) {
     auto resultSet = std::set<int>{};
     std::for_each(inputList.begin(), inputList.end(),
-                  [&resultSet](std::string const& version) { resultSet.insert(std::stol(version, nullptr, 10)); });
+                  [&resultSet](std::string const& version) { resultSet.insert(std::stol(version, nullptr, 10)); });  // NOLINT
     return resultSet;
   };
 
@@ -140,7 +140,7 @@ config_version_map_t DatabaseConfigurationInterface::loadGlobalConfiguration(std
     auto resultMap = config_version_map_t{};
 
     std::for_each(inputList.begin(), inputList.end(),
-                  [&resultMap](auto const& info) { resultMap[info.configuration] = std::stol(info.version, 0, 10); });
+                  [&resultMap](auto const& info) { resultMap[info.configuration] = std::stol(info.version, nullptr, 10); });
 
     return resultMap;
   };

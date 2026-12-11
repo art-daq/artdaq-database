@@ -13,9 +13,9 @@ namespace database {
 namespace ucon {
 namespace debug {
 void UconDBAPI();
-}
+}  // namespace debug
 
-using namespace artdaq::database;
+using namespace artdaq::database;  // NOLINT
 using artdaq::database::ucon::UconDBSPtr_t;
 
 std::list<std::string> folders(const UconDBSPtr_t& provider);
@@ -23,7 +23,8 @@ std::list<std::string> tags(const UconDBSPtr_t& provider, std::string const& fol
 std::list<std::string> objects(const UconDBSPtr_t& provider, std::string const& folder);
 result_t get_object(const UconDBSPtr_t& provider, std::string const& folder, std::string const& object);
 result_t create_folder(const UconDBSPtr_t& provider, std::string const& folder);
-result_t put_object(const UconDBSPtr_t& provider, std::string const& folder, std::string const& buffer, std::string const& object, long const tv,
+result_t put_object(const UconDBSPtr_t& provider, std::string const& folder, std::string const& buffer, std::string const& object,
+                    long const tv,  // NOLINT
                     std::list<std::string> const& tags, std::string const& key);
 
 }  // namespace ucon

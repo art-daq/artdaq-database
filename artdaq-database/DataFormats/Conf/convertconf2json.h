@@ -18,7 +18,7 @@ struct json2conf final {};
 
 namespace debug {
 void Conf2Json();
-}
+}  // namespace debug
 }  // namespace confjson
 }  // namespace database
 }  // namespace artdaq

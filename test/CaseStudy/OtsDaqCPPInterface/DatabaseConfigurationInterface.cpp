@@ -92,7 +92,7 @@ std::set<int> DatabaseConfigurationInterface::getVersions(const ConfigurationBas
   auto to_set = [](auto const& inputList) {
     auto resultSet = std::set<int>{};
     std::for_each(inputList.begin(), inputList.end(),
-                  [&resultSet](std::string const& version) { resultSet.insert(std::stol(version, nullptr, 10)); });
+                  [&resultSet](std::string const& version) { resultSet.insert(std::stol(version, nullptr, 10)); });  // NOLINT
     return resultSet;
   };
 
@@ -136,7 +136,7 @@ config_version_map_t DatabaseConfigurationInterface::loadGlobalConfiguration(std
     auto resultMap = config_version_map_t{};
 
     std::for_each(inputList.begin(), inputList.end(),
-                  [&resultMap](auto const& info) { resultMap[info.configuration] = std::stol(info.version, 0, 10); });
+                  [&resultMap](auto const& info) { resultMap[info.configuration] = std::stol(info.version, nullptr, 10); });
 
     return resultMap;
   };
@@ -157,6 +157,7 @@ VersionInfoList_t to_version_info_list(config_version_map_t const& inputMap) {
                  [](auto const& mapEntry) { return VersionInfoList_t::value_type{mapEntry.first, std::to_string(mapEntry.second), default_entity}; });
   return resultList;
 }
+// NOLINTNEXTLINE
 }  // namespace
 
 void DatabaseConfigurationInterface::storeGlobalConfiguration(config_version_map_t const& configurationMap, std::string const& configuration,
@@ -225,7 +226,7 @@ DatabaseConfigurationInterface::result_t DatabaseConfigurationInterface::getVers
 
   versions.clear();
   for (auto const& v : versionStrings) {
-    versions.insert(std::stol(v, nullptr, 10));
+    versions.insert(std::stol(v, nullptr, 10));  // NOLINT
   }
 
   return {true, "Success"};
@@ -280,7 +281,7 @@ DatabaseConfigurationInterface::result_t DatabaseConfigurationInterface::loadGlo
 
   configMap.clear();
   for (auto const& info : members) {
-    configMap[info.configuration] = std::stol(info.version, nullptr, 10);
+    configMap[info.configuration] = std::stol(info.version, nullptr, 10);  // NOLINT
   }
 
   return {true, "Success"};

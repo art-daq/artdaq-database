@@ -33,10 +33,10 @@ constexpr auto db_name = "test_configuration_db";
 
 struct DBConfig final {
   DBConfig();
-  DBConfig(const std::string& uri_);
+  explicit DBConfig(const std::string& uri_);
 
   std::string uri;
-  const std::string connectionURI() const { return uri; };
+  std::string connectionURI() const { return uri; }
 };
 
 class FileSystemDB final {

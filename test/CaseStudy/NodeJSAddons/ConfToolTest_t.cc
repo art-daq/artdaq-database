@@ -1,7 +1,4 @@
-#include "artdaq-database/BuildInfo/printStackTrace.h"
-#include "artdaq-database/BuildInfo/process_exit_codes.h"
 #include "artdaq-database/ConfigurationDB/configurationdb.h"
-#include "artdaq-database/FhiclJson/fhicljsondb.h"
 #include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
 #include "artdaq-database/StorageProviders/FileSystemDB/provider_filedb.h"
 #include "artdaq-database/StorageProviders/MongoDB/provider_mongodb.h"
@@ -11,13 +8,14 @@
 #include <boost/program_options.hpp>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <streambuf>
 #include <string>
 
 namespace bpo = boost::program_options;
 
 namespace db = artdaq::database;
-namespace cf = db::configuration;
+namespace cf = db::configuration;  // NOLINT
 namespace cfgui = cf::guiexports;
 namespace cfo = cf::options;
 namespace cfol = cfo::literal;
@@ -53,9 +51,9 @@ int main(int argc, char* argv[]) try {
   // designed to make it relatively simple to define arguments and
   // issue errors if argument list is supplied incorrectly
 
-  namespace db = artdaq::database;
+  namespace db = artdaq::database;  // NOLINT
   namespace cfol = artdaq::database::configuration::options::literal;
-  std::ostringstream descstr;
+  std::ostringstream descstr;  // NOLINT
   descstr << argv[0] << " <-s <source-file>>  <-c <compare-file>>  <-f <filter-file>>  <-o <operation>>";
 
   bpo::options_description desc = descstr.str();
@@ -141,15 +139,15 @@ bool test_storeconfig(std::string const& filt, std::string const& src, std::stri
   confirm(!cmp.empty());
 
   std::ifstream is1(filt);
-  std::string filt_json((std::istreambuf_iterator<char>(is1)), std::istreambuf_iterator<char>());
+  std::string filt_json((std::istreambuf_iterator<char>(is1)), std::istreambuf_iterator<char>());  // NOLINT
   is1.close();
 
   std::ifstream is2(src);
-  std::string src_json((std::istreambuf_iterator<char>(is2)), std::istreambuf_iterator<char>());
+  std::string src_json((std::istreambuf_iterator<char>(is2)), std::istreambuf_iterator<char>());  // NOLINT
   is2.close();
 
   std::ifstream is3(cmp);
-  std::string cmp_json((std::istreambuf_iterator<char>(is3)), std::istreambuf_iterator<char>());
+  std::string cmp_json((std::istreambuf_iterator<char>(is3)), std::istreambuf_iterator<char>());  // NOLINT
   is3.close();
 
   auto result = cfgui::write_document(filt_json, src_json);
@@ -164,9 +162,9 @@ bool test_storeconfig(std::string const& filt, std::string const& src, std::stri
 
   // result.deleteChild("_id");
 
-  if (returned == expected)
+  if (returned == expected) {
     return true;
-  else {
+  } else {
     std::cout << "Convertion failed. \n";
     std::cerr << "returned:\n" << returned << "\n";
     std::cerr << "expected:\n" << expected << "\n";
@@ -181,11 +179,11 @@ bool test_loadconfig(std::string const& filt, std::string const& src, std::strin
   confirm(!cmp.empty());
 
   std::ifstream is1(filt);
-  std::string filt_json((std::istreambuf_iterator<char>(is1)), std::istreambuf_iterator<char>());
+  std::string filt_json((std::istreambuf_iterator<char>(is1)), std::istreambuf_iterator<char>());  // NOLINT
   is1.close();
 
   std::ifstream is3(cmp);
-  std::string cmp_json((std::istreambuf_iterator<char>(is3)), std::istreambuf_iterator<char>());
+  std::string cmp_json((std::istreambuf_iterator<char>(is3)), std::istreambuf_iterator<char>());  // NOLINT
   is3.close();
 
   auto src_json = std::string();
@@ -202,9 +200,9 @@ bool test_loadconfig(std::string const& filt, std::string const& src, std::strin
 
   // result.deleteChild("_id");
 
-  if (returned == expected)
+  if (returned == expected) {
     return true;
-  else {
+  } else {
     std::cout << "Convertion failed. \n";
     std::cerr << "returned:\n" << returned << "\n";
     std::cerr << "expected:\n" << expected << "\n";

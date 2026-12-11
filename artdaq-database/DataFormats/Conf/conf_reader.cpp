@@ -1,4 +1,5 @@
 #include "artdaq-database/DataFormats/common.h"
+#include "artdaq-database/DataFormats/shared_literals.h"
 
 #include "artdaq-database/DataFormats/Conf/conf_reader.h"
 #include "artdaq-database/DataFormats/Conf/convertconf2json.h"
@@ -11,8 +12,8 @@
 
 #define TRACE_NAME "conf_reader.cpp"
 
-namespace fcl = artdaq::database::conf;
-namespace jsn = artdaq::database::json;
+namespace fcl = artdaq::database::conf;  // NOLINT
+namespace jsn = artdaq::database::json;  // NOLINT
 
 using artdaq::database::conf::ConfReader;
 
@@ -28,7 +29,7 @@ bool ConfReader::read(std::string const& in [[gnu::unused]], jsn::object_t& json
     auto object = jsn::object_t();
     object[literal::data] = jsn::object_t();
 
-    // TODO: convert CONF into Json AST
+    // TODO: convert CONF into Json AST // NOLINT
 
     json_object.swap(object);
 
@@ -39,7 +40,7 @@ bool ConfReader::read(std::string const& in [[gnu::unused]], jsn::object_t& json
   } catch (std::exception const& e) {
     TLOG(12) << "read() Caughtexception message=" << e.what();
 
-    std::cerr << "Caught exception message=" << e.what() << "\n";
+    std::cerr << "Caught exception message=" << e.what() << "\n";  // NOLINT(runtime/output_format)
     throw;
   }
 }

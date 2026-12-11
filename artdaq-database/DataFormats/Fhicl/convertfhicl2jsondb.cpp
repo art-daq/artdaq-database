@@ -28,7 +28,7 @@ using artdaq::database::fhicljson::json2fcldb;
 
 namespace apiliteral = artdaq::database::configapi::literal;
 
-std::string include("fhicl_pound_include");
+std::string include("fhicl_pound_include");  // NOLINT
 bool need_quotes(std::string const& text) { return text.find_first_of(" .%()/-\\") != std::string::npos; }
 
 fcl2jsondb::fcl2jsondb(args_tuple_t args)
@@ -165,7 +165,7 @@ fcl2jsondb::operator datapair_t() try {
       int idx = 0;
 
       for (auto const& tmpVal : fcl_value::sequence_t(value)) {
-        fhicl_key_value_pair_t kvp = std::make_pair(std::to_string(idx++), tmpVal);
+        fhicl_key_value_pair_t kvp = std::make_pair(std::to_string(idx++), tmpVal);  // NOLINT(runtime/increment_decrement)
         datapair_t pair = fcl2jsondb(std::forward_as_tuple(kvp, self, comments, opts));
         tmpDataArray.push_back(pair.first.value);
         tmpMetadataObject.push_back(pair.second);
@@ -201,25 +201,25 @@ fcl2jsondb::operator datapair_t() try {
   throw ::fhicl::exception(::fhicl::cant_insert, self.first, e);
 } catch (std::exception const& e) {
   throw ::fhicl::exception(::fhicl::cant_insert, self.first) << e.what();
-}
+}  // NOLINT(readability/fn_size)
 
 json2fcldb::json2fcldb(args_tuple_t args) : self{std::get<0>(args)}, parent{std::get<1>(args)}, opts{std::get<2>(args)} {}
 
 json2fcldb::operator fcl::value_t() try {
   auto const& self_value = std::get<1>(self);
-  if (self_value.type() == typeid(bool)) {
+  if (self_value.type() == typeid(bool)) {  // NOLINT
     return fcl::value_t(unwrap(self_value).value_as<const bool>());
   }
 
-  if (self_value.type() == typeid(integer)) {
+  if (self_value.type() == typeid(integer)) {  // NOLINT
     return fcl::value_t(unwrap(self_value).value_as<const integer>());
   }
 
-  if (self_value.type() == typeid(decimal)) {
+  if (self_value.type() == typeid(decimal)) {  // NOLINT
     return fcl::value_t(unwrap(self_value).value_as<const decimal>());
   }
 
-  if (self_value.type() == typeid(std::string)) {
+  if (self_value.type() == typeid(std::string)) {  // NOLINT
     auto value = fcl::from_json_string(unwrap(self_value).value_as<const std::string>());
     auto const& self_metadata = std::get<2>(self);
     auto const& metadata_object = unwrap(self_metadata).value_as<const jsn::object_t>();
@@ -242,11 +242,11 @@ json2fcldb::operator fcl::value_t() try {
     return fcl::value_t(need_quotes(value) ? db::quoted_(value) : value);
   }
 
-  if (self_value.type() == typeid(jsn::object_t)) {
+  if (self_value.type() == typeid(jsn::object_t)) {  // NOLINT
     return fcl::value_t(operator fcl::atom_t().value);
   }
 
-  if (self_value.type() == typeid(jsn::array_t)) {
+  if (self_value.type() == typeid(jsn::array_t)) {  // NOLINT
     return fcl::value_t(operator fcl::atom_t().value);
   }
 
@@ -268,7 +268,7 @@ json2fcldb::operator fcl::atom_t() try {
 
   auto override_comment = false;
 
-  if (type_name == "table" && self_data.type() == typeid(std::string)) {
+  if (type_name == "table" && self_data.type() == typeid(std::string)) {  // NOLINT
     TLOG(15) << "json2fcldb() type override to string";
     type_name = "string";
     override_comment = true;
@@ -316,7 +316,7 @@ json2fcldb::operator fcl::atom_t() try {
     }
 
     case ::fhicl::BOOL: {
-      if (self_data.type() == typeid(std::string)) {
+      if (self_data.type() == typeid(std::string)) {  // NOLINT
         fcl_value.value = boost::get<std::string>(self_data);
       } else {
         fcl_value.value = boost::get<bool>(self_data);
@@ -326,9 +326,9 @@ json2fcldb::operator fcl::atom_t() try {
     }
 
     case ::fhicl::NUMBER: {
-      if (self_data.type() == typeid(std::string)) {
+      if (self_data.type() == typeid(std::string)) {  // NOLINT
         fcl_value.value = boost::get<std::string>(self_data);
-      } else if (self_data.type() == typeid(integer)) {
+      } else if (self_data.type() == typeid(integer)) {  // NOLINT
         fcl_value.value = boost::get<integer>(self_data);
       } else {
         fcl_value.value = boost::get<decimal>(self_data);
@@ -353,7 +353,7 @@ json2fcldb::operator fcl::atom_t() try {
 
         int idx = 0;
         for (auto const& tmpVal : values) {
-          auto datakey = std::to_string(idx++);
+          auto datakey = std::to_string(idx++);  // NOLINT(runtime/increment_decrement)
           valuetuple_t value_tuple = std::forward_as_tuple(datakey, tmpVal, children.at(datakey));
           sequence.push_back(json2fcldb(std::forward_as_tuple(value_tuple, self, opts)));
         }
@@ -401,7 +401,7 @@ json2fcldb::operator fcl::atom_t() try {
 
 } catch (std::exception const& e) {
   throw;
-}
+}  // NOLINT(readability/fn_size)
 
 using artdaq::database::sharedtypes::unwrapper;
 

@@ -10,14 +10,16 @@
 #include <string>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct SearchPatternsTestData {
   SearchPatternsTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== SEARCH PATTERNS TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -27,7 +29,7 @@ struct SearchPatternsTestData {
   int baseVersion;
 };
 
-SearchPatternsTestData fixture;
+SearchPatternsTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(search_patterns_test)
 
@@ -121,7 +123,9 @@ BOOST_AUTO_TEST_CASE(regex_special_chars_escaped) {
       handled = true;
       std::cout << "  \"" << pattern << "\": threw (acceptable)\n";
     }
-    if (handled) safeCount++;
+    if (handled) {
+      safeCount++;
+    }
   }
 
   std::cout << "Step 1: Handled " << safeCount << "/" << regexPatterns.size() << " patterns safely\n";
@@ -188,3 +192,5 @@ BOOST_AUTO_TEST_CASE(empty_search_behavior) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

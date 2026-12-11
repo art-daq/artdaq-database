@@ -10,7 +10,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 template <std::uint32_t mask>
 class ovlStringKeyValue : public ovlKeyValue {
@@ -27,7 +27,6 @@ class ovlStringKeyValue : public ovlKeyValue {
  private:
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
 };
 
@@ -43,7 +42,7 @@ bool ovlStringKeyValue<mask>::init(value_t& parent) try {
   if (value.empty()) value = std::string{jsonliteral::notprovided};
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }

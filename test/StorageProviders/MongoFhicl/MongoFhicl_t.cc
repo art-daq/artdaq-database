@@ -287,8 +287,10 @@ bool test_search2(std::string const& source_fcl, std::string const& compare_fcl,
       source_with_version.replace(pos, version_pattern.length(), "\"version\" : \"" + version_str + "\"");
     }
 
+    // NOLINTBEGIN
     auto json =
         JSONDocument{"{\"document\":" + source_with_version + ", \"version\":\"" + version_str + "\", \"collection\":\"" + collection + "\"}"};
+    // NOLINTEND
     auto object_id = provider->writeDocument(json);
     object_ids.push_back(object_id);
     oss << JSONDocument(object_id).findChildDocument("_id").to_string() << ",";
@@ -302,6 +304,7 @@ bool test_search2(std::string const& source_fcl, std::string const& compare_fcl,
 
   auto filter = oss.str();
 
+  // NOLINTNEXTLINE
   auto search = JSONDocument{"{\"filter\":" + (filter.empty() ? options : filter) + ", \"collection\":\"" + collection + "\"}"};
 
   std::cout << "Search criteria " << search << "\n";

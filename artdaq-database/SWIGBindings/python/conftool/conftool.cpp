@@ -1,12 +1,11 @@
 #include "artdaq-database/ConfigurationDB/configurationdb.h"
 #include "artdaq-database/DataFormats/Fhicl/fhicljsondb.h"
 
-#include "conftool.h"
+#include "artdaq-database/SWIGBindings/python/conftool/conftool.h"
 
 #include <string>
 
 namespace impl = artdaq::database::configuration::json;
-namespace fjlib = artdaq::database::fhicljson;
 
 result_t read_document(std::string const& query_payload) {
   set_default_locale();

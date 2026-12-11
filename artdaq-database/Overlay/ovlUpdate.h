@@ -13,7 +13,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 using ovlUpdateEntry = ovlKeyValueTimeStamp<DOCUMENT_COMPARE_MUTE_UPDATE_VALUES>;
 using ovlUpdateEntryUPtr_t = std::unique_ptr<ovlUpdateEntry>;
@@ -45,7 +45,6 @@ class ovlUpdate final : public ovlKeyValue {
   ovlUpdateEntry map_what(value_t& /*value*/);
   ovlTimeStamp map_timestamp(value_t& /*value*/);
 
- private:
   ovlTimeStamp _timestamp;
   ovlUpdateEntry _what;
 };

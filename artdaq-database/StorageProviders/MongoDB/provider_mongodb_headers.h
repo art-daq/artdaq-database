@@ -28,24 +28,24 @@
 #include <mongocxx/options/find.hpp>
 #include <mongocxx/pipeline.hpp>
 
-using namespace artdaq::database;
+using namespace artdaq::database;  // NOLINT
 namespace db = artdaq::database;
 
 namespace literal = db::mongo::literal;
 namespace bbs = bsoncxx::builder::stream;
 
-using bsoncxx::builder::concatenate_doc;
-using bsoncxx::builder::stream::close_array;
-using bsoncxx::builder::stream::close_document;
-using bsoncxx::builder::stream::document;
-using bsoncxx::builder::stream::finalize;
-using bsoncxx::builder::stream::open_array;
-using bsoncxx::builder::stream::open_document;
+using bsoncxx::builder::concatenate_doc;         // NOLINT
+using bsoncxx::builder::stream::close_array;     // NOLINT
+using bsoncxx::builder::stream::close_document;  // NOLINT
+using bsoncxx::builder::stream::document;        // NOLINT
+using bsoncxx::builder::stream::finalize;        // NOLINT
+using bsoncxx::builder::stream::open_array;      // NOLINT
+using bsoncxx::builder::stream::open_document;   // NOLINT
 
-using artdaq::database::docrecord::JSONDocument;
-using artdaq::database::docrecord::JSONDocumentBuilder;
-using artdaq::database::mongo::DBConfig;
-using artdaq::database::mongo::MongoDB;
+using artdaq::database::docrecord::JSONDocument;         // NOLINT
+using artdaq::database::docrecord::JSONDocumentBuilder;  // NOLINT
+using artdaq::database::mongo::DBConfig;                 // NOLINT
+using artdaq::database::mongo::MongoDB;                  // NOLINT
 
 namespace jsonliteral = artdaq::database::dataformats::literal;
 namespace apiliteral = artdaq::database::configapi::literal;

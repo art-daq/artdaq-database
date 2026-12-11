@@ -40,7 +40,7 @@ namespace debug {
 void ManageDocuments();
 namespace detail {
 void ManageDocuments();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

@@ -48,7 +48,7 @@ result_t opts::find_configurations(ManageDocumentOperation const& options) noexc
 
     detail::find_configurations(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -60,7 +60,7 @@ result_t opts::configuration_composition(ManageDocumentOperation const& options)
     detail::configuration_composition(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -71,7 +71,7 @@ result_t opts::assign_configuration(ManageDocumentOperation const& options) noex
 
     detail::assign_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -82,7 +82,7 @@ result_t opts::remove_configuration(ManageDocumentOperation const& options) noex
 
     detail::remove_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -98,7 +98,7 @@ result_t json::find_configurations(std::string const& query_payload) noexcept {
 
     detail::find_configurations(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -113,7 +113,7 @@ result_t json::configuration_composition(std::string const& query_payload) noexc
     detail::configuration_composition(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -133,7 +133,7 @@ result_t json::assign_configuration(std::string const& query_payload) noexcept {
 
     detail::assign_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -151,7 +151,7 @@ result_t json::remove_configuration(std::string const& query_payload) noexcept {
 
     detail::remove_configuration(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -167,7 +167,7 @@ result_t json::create_configuration(std::string const& operations) noexcept {
     detail::create_configuration(operations, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

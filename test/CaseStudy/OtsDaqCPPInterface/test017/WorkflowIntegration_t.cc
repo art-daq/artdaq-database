@@ -10,14 +10,14 @@
 #include <string>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
 struct WorkflowIntegrationTestData {
   WorkflowIntegrationTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== WORKFLOW INTEGRATION TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -27,7 +27,7 @@ struct WorkflowIntegrationTestData {
   int baseVersion;
 };
 
-WorkflowIntegrationTestData fixture;
+WorkflowIntegrationTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(workflow_integration_test)
 

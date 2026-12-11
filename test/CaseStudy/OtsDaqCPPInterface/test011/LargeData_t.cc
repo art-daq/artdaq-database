@@ -14,14 +14,16 @@
 #include <thread>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct LargeDataTestData {
   LargeDataTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== LARGE DATA TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -50,7 +52,7 @@ struct LargeDataTestData {
   int baseVersion;
 };
 
-LargeDataTestData fixture;
+LargeDataTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(large_data_test)
 
@@ -298,7 +300,8 @@ BOOST_AUTO_TEST_CASE(concurrent_reads_large_payload) {
   auto startRead = std::chrono::high_resolution_clock::now();
 
   for (int i = 0; i < NUM_THREADS; ++i) {
-    threads.emplace_back([&ifc, testVersion, &successCount, &failCount]() {
+    // NOLINTNEXTLINE
+    threads.emplace_back([testVersion, &successCount, &failCount]() {
       try {
         auto localIfc = DatabaseConfigurationInterface();
         std::shared_ptr<ConfigurationBase> readCfg = std::make_shared<TestConfiguration001>();
@@ -308,7 +311,7 @@ BOOST_AUTO_TEST_CASE(concurrent_reads_large_payload) {
         } else {
           failCount++;
         }
-      } catch (...) {
+      } catch (...) {  // NOLINT
         failCount++;
       }
     });
@@ -331,3 +334,5 @@ BOOST_AUTO_TEST_CASE(concurrent_reads_large_payload) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

@@ -14,10 +14,10 @@ namespace artdaq {
 namespace database {
 namespace basictypes {
 struct JsonData;
-}
+}  // namespace basictypes
 namespace docrecord {
 class JSONDocument;
-}
+}  // namespace docrecord
 
 namespace configuration {
 
@@ -30,7 +30,7 @@ namespace jsonliteral = artdaq::database::dataformats::literal;
 
 class OperationBase {
  public:
-  OperationBase(std::string process_name);
+  explicit OperationBase(std::string process_name);
   virtual ~OperationBase();
 
   std::string const& operation() const;
@@ -72,7 +72,6 @@ class OperationBase {
  private:
   std::string _getProviderFromURI();
 
- private:
   std::string _process_name = {apiliteral::notprovided};
 
   std::string _provider = {apiliteral::provider::filesystem};
@@ -89,7 +88,7 @@ std::ostream& operator<<(std::ostream&, OperationBase const&);
 namespace debug {
 namespace options {
 void OperationBase();
-}
+}  // namespace options
 }  // namespace debug
 
 }  // namespace configuration

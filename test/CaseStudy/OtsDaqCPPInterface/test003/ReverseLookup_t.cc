@@ -11,14 +11,16 @@
 #include <set>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct ReverseLookupTestData {
   ReverseLookupTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== REVERSE LOOKUP TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -28,7 +30,7 @@ struct ReverseLookupTestData {
   int baseVersion;
 };
 
-ReverseLookupTestData fixture;
+ReverseLookupTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(reverse_lookup_test)
 
@@ -229,3 +231,5 @@ BOOST_AUTO_TEST_CASE(performance_many_compositions) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

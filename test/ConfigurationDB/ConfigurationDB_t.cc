@@ -136,7 +136,8 @@ int main(int argc, char* argv[]) try {
     std::cerr << "error:\n" << result.second << "\n";
 
     // Write debug files
-    std::ostringstream returned_stream, expected_stream;
+    std::ostringstream returned_stream;
+    std::ostringstream expected_stream;
     returned_stream << returned;
     expected_stream << expected;
     write_to_file(options->operation() + ".output.json", returned_stream.str());
@@ -203,7 +204,7 @@ int main(int argc, char* argv[]) try {
                            .append("-")
                            .append(options->operation())
                            .append("-")
-                           .append(basename(const_cast<char*>(options->resultFileName().c_str())))
+                           .append(basename(const_cast<char*>(options->resultFileName().c_str())))  // NOLINT
                            .append(".txt");
 
   db::write_buffer_to_file(retdoc, file_out_name);
@@ -214,4 +215,4 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cout << "Process exited with error: " << ::debug::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)

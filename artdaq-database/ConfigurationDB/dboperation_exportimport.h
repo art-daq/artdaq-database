@@ -41,7 +41,7 @@ namespace debug {
 void ExportImport();
 namespace detail {
 void ExportImport();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

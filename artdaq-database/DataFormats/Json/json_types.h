@@ -6,6 +6,7 @@
 
 #include <boost/fusion/adapted/struct/adapt_struct.hpp>
 #include <boost/fusion/include/adapt_struct.hpp>
+#include <sstream>
 #include <string>
 #include <utility>
 
@@ -13,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace json {
 
-using namespace artdaq::database;
+using namespace artdaq::database;  // NOLINT
 
 struct object_t;
 struct array_t;
@@ -35,7 +36,7 @@ struct print_visitor : public boost::static_visitor<std::string> {
   std::string operator()(object_t const&) const { return "object(...)"; }
   std::string operator()(array_t const&) const { return "array(...)"; }
   std::string operator()(std::string const& val) const {
-    std::ostringstream oss;
+    std::ostringstream oss;  // NOLINT
     oss << "std::string(" << val << ")";
     return oss.str();
   }

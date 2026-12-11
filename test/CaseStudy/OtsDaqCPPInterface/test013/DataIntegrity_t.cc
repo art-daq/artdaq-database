@@ -9,14 +9,16 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct DataIntegrityTestData {
   DataIntegrityTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== DATA INTEGRITY TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -26,7 +28,7 @@ struct DataIntegrityTestData {
   int baseVersion;
 };
 
-DataIntegrityTestData fixture;
+DataIntegrityTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(data_integrity_test)
 
@@ -341,3 +343,5 @@ BOOST_AUTO_TEST_CASE(data_unchanged_after_multiple_reads) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

@@ -50,8 +50,6 @@ FhiclData::FhiclData(std::string buffer) : fhicl_buffer{std::move(buffer)} {}
 FhiclData::operator std::string const&() const { return fhicl_buffer; }
 
 FhiclData::FhiclData(JsonData const& document) {
-  namespace literal = artdaq::database::dataformats::literal;
-
   confirm(!document.empty());
 
   TLOG(11) << "FHICL document=" << document;
@@ -82,8 +80,6 @@ FhiclData::FhiclData(JsonData const& document) {
 }
 
 FhiclData::operator JsonData() const {
-  namespace literal = artdaq::database::dataformats::literal;
-
   TLOG(17) << "FHICL fhicl=" << fhicl_buffer;
 
   auto json = JsonData("");

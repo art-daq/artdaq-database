@@ -37,7 +37,7 @@ result_t opts::list_databases(ManageDocumentOperation const& options, std::strin
   try {
     detail::list_databases(options, conf);
     return Success(conf);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -46,7 +46,7 @@ result_t opts::read_dbinfo(ManageDocumentOperation const& options, std::string& 
   try {
     detail::read_dbinfo(options, conf);
     return Success(conf);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -58,7 +58,7 @@ result_t opts::list_collections(ManageDocumentOperation const& options) noexcept
     detail::list_collections(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -76,7 +76,7 @@ result_t json::list_databases(std::string const& query_payload) noexcept {
 
     detail::list_databases(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -94,7 +94,7 @@ result_t json::read_dbinfo(std::string const& query_payload) noexcept {
 
     detail::read_dbinfo(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -112,7 +112,7 @@ result_t json::list_collections(std::string const& query_payload) noexcept {
 
     detail::list_collections(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

@@ -10,14 +10,16 @@
 #include <string>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct CompositionNamingTestData {
   CompositionNamingTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== COMPOSITION NAMING TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -27,7 +29,7 @@ struct CompositionNamingTestData {
   int baseVersion;
 };
 
-CompositionNamingTestData fixture;
+CompositionNamingTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(composition_naming_test)
 
@@ -63,7 +65,7 @@ BOOST_AUTO_TEST_CASE(empty_composition_name_rejected) {
     try {
       auto loaded = ifc.loadGlobalConfiguration("");
       std::cout << "  NOTE: Empty name composition loaded successfully\n";
-    } catch (...) {
+    } catch (...) {  // NOLINT
       std::cout << "  NOTE: Empty name composition could not be loaded\n";
     }
   }
@@ -205,14 +207,14 @@ BOOST_AUTO_TEST_CASE(leading_trailing_whitespace_handling) {
     try {
       auto loaded = ifc.loadGlobalConfiguration(paddedName);
       std::cout << "Step 2a: Loaded with padded name (size=" << loaded.size() << ")\n";
-    } catch (...) {
+    } catch (...) {  // NOLINT
       std::cout << "Step 2a: Could not load with padded name\n";
     }
 
     try {
       auto loaded = ifc.loadGlobalConfiguration(baseName);
       std::cout << "Step 2b: Loaded with trimmed name (size=" << loaded.size() << ")\n";
-    } catch (...) {
+    } catch (...) {  // NOLINT
       std::cout << "Step 2b: Could not load with trimmed name\n";
     }
   }
@@ -252,7 +254,7 @@ BOOST_AUTO_TEST_CASE(case_sensitivity_in_names) {
       auto loadedLower = ifc.loadGlobalConfiguration(lowerName);
       auto loadedUpper = ifc.loadGlobalConfiguration(upperName);
       std::cout << "Step 3: Both compositions exist separately\n";
-    } catch (...) {
+    } catch (...) {  // NOLINT
       std::cout << "Step 3: Issue loading compositions\n";
     }
   }
@@ -262,3 +264,5 @@ BOOST_AUTO_TEST_CASE(case_sensitivity_in_names) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

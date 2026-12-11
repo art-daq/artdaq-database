@@ -10,14 +10,16 @@
 #include <set>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+
+// NOLINTBEGIN(runtime/output_format)
 
 using namespace ots;
 
 struct ListCollectionsTestData {
   ListCollectionsTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 400000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 400000;  // NOLINT
     std::cout << "=== LIST COLLECTIONS TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -27,7 +29,7 @@ struct ListCollectionsTestData {
   int baseVersion;
 };
 
-ListCollectionsTestData fixture;
+ListCollectionsTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(list_collections_test)
 
@@ -136,7 +138,7 @@ BOOST_AUTO_TEST_CASE(list_after_new_type_added) {
   std::cout << "  Initial count: " << initialCount << "\n";
 
   struct UniqueConfigForList final : public ConfigurationBase {
-    UniqueConfigForList(int suffix) : _suffix(suffix) {}
+    explicit UniqueConfigForList(int suffix) : _suffix(suffix) {}
     std::string getConfigurationName() const { return "UniqueListTest_" + std::to_string(_suffix); }
     ConfigurationView& getView() { return view; }
     ConfigurationView const& getView() const { return view; }
@@ -146,7 +148,7 @@ BOOST_AUTO_TEST_CASE(list_after_new_type_added) {
     int _suffix;
   };
 
-  int uniqueSuffix = rand() % 1000000;
+  int uniqueSuffix = rand() % 1000000;  // NOLINT
   auto uniqueCfg = std::make_shared<UniqueConfigForList>(uniqueSuffix);
   uniqueCfg->getView().version = fixture.baseVersion + 20;
   uniqueCfg->getView().fillFromJSON("{\"unique\": true}");
@@ -213,3 +215,5 @@ BOOST_AUTO_TEST_CASE(list_handles_special_names) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

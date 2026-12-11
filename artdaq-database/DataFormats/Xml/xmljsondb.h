@@ -11,7 +11,7 @@ bool xml_to_json(std::string const&, std::string&);
 bool json_to_xml(std::string const&, std::string&);
 namespace debug {
 void XmlJson();
-}
+}  // namespace debug
 }  // namespace xmljson
 
 namespace xml {

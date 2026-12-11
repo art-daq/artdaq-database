@@ -44,7 +44,7 @@ bool dbfj::fhicl_to_ast(std::string const& fcl, std::string const& filename, jsn
 
   shims::isSnippetMode(true);
 
-  auto result = bool(false);
+  auto result = false;
 
   auto json_root = jsn::object_t();
 
@@ -129,7 +129,7 @@ bool dbfj::json_to_fhicl(std::string const& json, std::string& fcl, std::string&
 
   TLOG(30) << "json_to_fhicl: begin";
 
-  auto result = bool(false);
+  auto result = false;
 
   auto json_root = jsn::object_t();
 

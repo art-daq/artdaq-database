@@ -171,59 +171,59 @@ void ManageAliasesOperation::readJsonData(JsonData const& data) {
 
     try {
       entity(boost::get<std::string>(filterAST.at(apiliteral::filter::entities)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         entity(boost::get<std::string>(dataAST.at(apiliteral::option::entity)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
     try {
       versionAlias(boost::get<std::string>(filterAST.at(apiliteral::filter::version_aliases)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         versionAlias(boost::get<std::string>(dataAST.at(apiliteral::option::version_alias)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
     try {
       configurationAlias(boost::get<std::string>(filterAST.at(apiliteral::filter::configuration_aliases)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         configurationAlias(boost::get<std::string>(dataAST.at(apiliteral::option::configuration_alias)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
     try {
       version(boost::get<std::string>(filterAST.at(apiliteral::filter::version)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         version(boost::get<std::string>(dataAST.at(apiliteral::option::version)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
     try {
       configuration(boost::get<std::string>(filterAST.at(apiliteral::filter::configurations)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         configuration(boost::get<std::string>(dataAST.at(apiliteral::option::configuration)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
     try {
       run(boost::get<std::string>(filterAST.at(apiliteral::filter::run)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
       try {
         run(boost::get<std::string>(dataAST.at(apiliteral::option::run)));
-      } catch (...) {
+      } catch (...) {  // NOLINT
       }
     }
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(11) << "Options() no filter provided <" << data << ">";
   }
 }

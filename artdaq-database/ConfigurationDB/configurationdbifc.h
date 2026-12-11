@@ -3,9 +3,9 @@
 
 #include "artdaq-database/ConfigurationDB/Multitasker.h"
 #include "artdaq-database/ConfigurationDB/configurationdbifc_base.h"
+#include "artdaq-database/ConfigurationDB/dboperation_findcompositions.h"
+#include "artdaq-database/ConfigurationDB/options_operation_manageconfigs.h"
 #include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
-#include "dboperation_findcompositions.h"
-#include "options_operation_manageconfigs.h"
 
 #include <algorithm>
 #include <list>
@@ -14,7 +14,7 @@
 #include <string>
 #include <utility>
 
-using debug::demangle;
+using debug::demangle;  // NOLINT
 
 namespace artdaq {
 namespace database {
@@ -36,7 +36,7 @@ constexpr auto apiname = "ConfigurationInterface";
 struct ConfigurationInterface final {
   using VersionInfoList_t = std::list<VersionInfo>;
 
-  ConfigurationInterface(std::string const&) {};
+  explicit ConfigurationInterface(std::string const&) {}
 
   //==============================================================================
   // stores configuration version to database
@@ -252,7 +252,7 @@ struct ConfigurationInterface final {
     } catch (std::exception const& e) {
       returnList.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Exception:" << e.what();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       returnList.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Unknown exception";
     }
@@ -301,7 +301,7 @@ struct ConfigurationInterface final {
     } catch (std::exception const& e) {
       returnSet.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Exception:" << e.what();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       returnSet.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Unknown exception";
     }
@@ -386,7 +386,7 @@ struct ConfigurationInterface final {
       returnList.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Exception:" << e.what();
 
-    } catch (...) {
+    } catch (...) {  // NOLINT
       returnList.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Unknown exception";
     }
@@ -498,7 +498,7 @@ struct ConfigurationInterface final {
     return apiCallResult;
   } catch (std::exception const& e) {
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return {false, make_error_msg("Unknown exception")};
   }
 
@@ -609,7 +609,7 @@ struct ConfigurationInterface final {
     return apiCallResult;
   } catch (std::exception const& e) {
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return {false, make_error_msg("Unknown exception")};
   }
 
@@ -728,7 +728,7 @@ struct ConfigurationInterface final {
     } catch (std::exception const& e) {
       returnSet.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Exception: " << e.what();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       returnSet.clear();
       throw artdaq::database::runtime_exception(apifunctname) << "Unknown exception";
     }
@@ -747,7 +747,7 @@ struct ConfigurationInterface final {
   } catch (std::exception const& e) {
     versions.clear();
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     versions.clear();
     return {false, make_error_msg("Unknown exception")};
   }
@@ -758,7 +758,7 @@ struct ConfigurationInterface final {
   } catch (std::exception const& e) {
     configurations.clear();
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     configurations.clear();
     return {false, make_error_msg("Unknown exception")};
   }
@@ -769,7 +769,7 @@ struct ConfigurationInterface final {
   } catch (std::exception const& e) {
     members.clear();
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     members.clear();
     return {false, make_error_msg("Unknown exception")};
   }
@@ -780,7 +780,7 @@ struct ConfigurationInterface final {
   } catch (std::exception const& e) {
     collections.clear();
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     collections.clear();
     return {false, make_error_msg("Unknown exception")};
   }
@@ -792,7 +792,7 @@ struct ConfigurationInterface final {
   } catch (std::exception const& e) {
     compositions.clear();
     return {false, make_error_msg(e.what())};
-  } catch (...) {
+  } catch (...) {  // NOLINT
     compositions.clear();
     return {false, make_error_msg("Unknown exception")};
   }

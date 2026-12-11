@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace fhicl {
 
-using namespace boost::spirit;
+using namespace boost::spirit;  // NOLINT
 
 template <typename Iter>
 struct fhicl_generator_grammar : karma::grammar<Iter, table_t()> {
@@ -71,7 +71,7 @@ struct FhiclWriter final {
 
 namespace debug {
 void FhiclWriter();
-}
+}  // namespace debug
 }  // namespace fhicl
 }  // namespace database
 }  // namespace artdaq

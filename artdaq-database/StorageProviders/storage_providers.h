@@ -1,12 +1,12 @@
 #ifndef ARTDAQ_DATABASE_ARTDAQ_DATABASE_STORAGEPROVIDERS_STORAGE_PROVIDERS_H_
 #define ARTDAQ_DATABASE_ARTDAQ_DATABASE_STORAGEPROVIDERS_STORAGE_PROVIDERS_H_
 
+#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
+#include "artdaq-database/SharedCommon/shared_datatypes.h"
+
 #include <memory>
 #include <string>
 #include <vector>
-
-#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
-#include "artdaq-database/SharedCommon/shared_datatypes.h"
 
 namespace artdaq {
 namespace database {
@@ -25,12 +25,12 @@ class StorageProvider final {
   }
 
   class PassKeyIdiom final {
+   public:
+    PassKeyIdiom() = default;
+
    private:
     template <typename T, typename I>
     friend ProviderSPtr create(std::shared_ptr<I> const&);
-
-   public:
-    PassKeyIdiom() = default;
   };
 
   StorageProvider(std::shared_ptr<IMPL> const& provider, PassKeyIdiom const&) : _provider(provider) {}

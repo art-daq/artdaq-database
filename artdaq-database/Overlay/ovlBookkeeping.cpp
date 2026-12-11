@@ -101,7 +101,7 @@ bool ovlBookkeeping::init(value_t& parent) try {
   }
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }
@@ -138,7 +138,7 @@ result_t ovlBookkeeping::operator==(ovlBookkeeping const& other) const {
   }
 
   if (oss.tellp() == noerror_pos &&
-      std::equal(_updates.cbegin(), _updates.end(), other._updates.cbegin(), [&oss](auto const& first, auto const& second) -> bool {
+      std::equal(_updates.cbegin(), _updates.end(), other._updates.cbegin(), [&oss](auto const& first, auto const& second) {
         auto result = first == second;
         if (result.first) {
           return true;

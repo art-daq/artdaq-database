@@ -1,7 +1,6 @@
 #include "artdaq-database/DataFormats/Fhicl/helper_functions.h"
 #include "artdaq-database/DataFormats/common.h"
 #include "artdaq-database/DataFormats/shared_literals.h"
-#include "helper_functions.h"
 
 #include <string>
 #include <utility>
@@ -73,7 +72,7 @@ std::string from_json_string(std::string const& str) {
       continue;
     }
 
-    switch (str[++pos]) {
+    switch (str[++pos]) {  // NOLINT
       case '\\':
         oss << '\\';
         break;
@@ -202,7 +201,7 @@ void buffer_rtrim_lines(std::string& buffer) noexcept {
   if (buffer.empty()) return;
 
   struct WsTable {
-    alignas(64) bool data[256]{};
+    alignas(64) bool data[256]{};  // NOLINT
     constexpr WsTable() noexcept {
       data[static_cast<unsigned char>(' ')] = true;
       data[static_cast<unsigned char>('\t')] = true;
@@ -235,7 +234,7 @@ void buffer_rtrim_lines(std::string& buffer) noexcept {
     write += len;
 
     if (nl) {
-      *write++ = '\n';
+      *write++ = '\n';  // NOLINT
       read = nl + 1;
     } else {
       break;

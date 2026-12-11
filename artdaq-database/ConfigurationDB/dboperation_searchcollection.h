@@ -25,7 +25,7 @@ namespace debug {
 void SearchCollection();
 namespace detail {
 void SearchCollection();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

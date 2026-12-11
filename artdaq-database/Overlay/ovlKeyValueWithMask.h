@@ -8,7 +8,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 using artdaq::database::sharedtypes::unwrap;
 
 template <std::uint32_t mask>

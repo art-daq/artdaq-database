@@ -9,7 +9,7 @@
 
 #define TRACE_NAME "convertconf2json.cpp"
 
-// TODO conf to json conversion code
+// TODO conf to json conversion code // NOLINT
 
 void artdaq::database::confjson::debug::Conf2Json() {
   TRACE_CNTL("name", TRACE_NAME);

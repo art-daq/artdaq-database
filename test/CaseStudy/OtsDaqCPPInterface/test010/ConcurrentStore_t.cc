@@ -15,9 +15,11 @@
 #include <thread>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
+
+// NOLINTBEGIN(runtime/output_format)
 
 bool isFileSystemDB() {
   const char* uri = std::getenv("ARTDAQ_DATABASE_URI");
@@ -26,8 +28,8 @@ bool isFileSystemDB() {
 
 struct ConcurrentStoreTestData {
   ConcurrentStoreTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== CONCURRENT STORE TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n";
   }
@@ -59,7 +61,7 @@ struct ConcurrentStoreTestData {
   int baseVersion;
 };
 
-ConcurrentStoreTestData fixture;
+ConcurrentStoreTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(concurrent_store_test)
 
@@ -240,7 +242,8 @@ BOOST_AUTO_TEST_CASE(concurrent_reads_same_version) {
   std::cout << "Launching " << NUM_THREADS << " concurrent read threads...\n";
 
   for (int i = 0; i < NUM_THREADS; ++i) {
-    threads.emplace_back([&ifc, testVersion, &successCount, &failCount, &outputMutex, i]() {
+    // NOLINTNEXTLINE
+    threads.emplace_back([testVersion, &successCount, &failCount, &outputMutex, i]() {
       try {
         auto localIfc = DatabaseConfigurationInterface();
         std::shared_ptr<ConfigurationBase> readCfg = std::make_shared<TestConfiguration001>();
@@ -354,12 +357,14 @@ BOOST_AUTO_TEST_CASE(concurrent_composition_creation) {
   std::mutex outputMutex;
 
   for (int i = 0; i < NUM_THREADS; ++i) {
+    // NOLINTNEXTLINE
     compNames.push_back("ConcurrentComp_" + std::to_string(fixture.baseVersion) + "_" + std::to_string(i));
   }
 
   std::cout << "Launching " << NUM_THREADS << " concurrent composition creation threads...\n";
 
   for (int i = 0; i < NUM_THREADS; ++i) {
+    // NOLINTNEXTLINE
     threads.emplace_back([&, i]() {
       try {
         auto localIfc = DatabaseConfigurationInterface();
@@ -430,6 +435,7 @@ BOOST_AUTO_TEST_CASE(concurrent_reverse_lookups) {
   std::cout << "Launching " << NUM_THREADS << " concurrent reverse lookup threads...\n";
 
   for (int i = 0; i < NUM_THREADS; ++i) {
+    // NOLINTNEXTLINE
     threads.emplace_back([&]() {
       try {
         auto localIfc = DatabaseConfigurationInterface();
@@ -569,3 +575,5 @@ BOOST_AUTO_TEST_CASE(mt_store_stress_test) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

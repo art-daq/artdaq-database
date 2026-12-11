@@ -354,7 +354,8 @@ JSONDocument JSONDocument::removeChild(JSONDocument const& delChild, path_t cons
 
   auto& deletedValues = unwrap(deletedVariant).value_as<array_t>();
 
-  auto candidateIter(deletionCandidates.begin()), end(deletionCandidates.end());
+  auto candidateIter(deletionCandidates.begin());
+  auto end(deletionCandidates.end());
   while (candidateIter != end) {
     if (matches(deleteValue, *candidateIter)) {
       deletedValues.push_back(*candidateIter);

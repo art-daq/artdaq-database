@@ -48,7 +48,7 @@ JSONDocument readDbInfo(cf::ManageDocumentOperation const& /*options*/, JSONDocu
 }  // namespace mongo
 namespace debug {
 void MongoDB();
-}
+}  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq

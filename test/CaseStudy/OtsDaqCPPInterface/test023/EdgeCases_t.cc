@@ -14,14 +14,16 @@
 #include <thread>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+
+// NOLINTBEGIN(runtime/output_format)
 
 using namespace ots;
 
 struct EdgeCasesTestData {
   EdgeCasesTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 500000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 500000;  // NOLINT
     std::cout << "=== EDGE CASES TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -31,7 +33,7 @@ struct EdgeCasesTestData {
   int baseVersion;
 };
 
-EdgeCasesTestData fixture;
+EdgeCasesTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(edge_cases_test)
 
@@ -132,6 +134,7 @@ BOOST_AUTO_TEST_CASE(concurrent_read_same_version) {
   std::vector<std::future<int>> futures;
 
   for (int i = 0; i < numReaders; ++i) {
+    // NOLINTNEXTLINE
     futures.push_back(std::async(std::launch::async, [&ifc, testVersion]() {
       auto loaded = std::make_shared<TestConfiguration001>();
       return ifc.fill(loaded.get(), testVersion);
@@ -181,7 +184,7 @@ BOOST_AUTO_TEST_CASE(store_read_interleaved) {
       storeSuccess++;
     }
 
-    int readVer = fixture.baseVersion + 300 + (rand() % i);
+    int readVer = fixture.baseVersion + 300 + (rand() % i);  // NOLINT
     auto loaded = std::make_shared<TestConfiguration001>();
     if (ifc.fill(loaded.get(), readVer) == 0) {
       readSuccess++;
@@ -236,7 +239,7 @@ BOOST_AUTO_TEST_CASE(empty_getversions_for_new_type) {
   auto ifc = DatabaseConfigurationInterface();
 
   struct NeverStoredConfig final : public ConfigurationBase {
-    NeverStoredConfig(int suffix) : _suffix(suffix) {}
+    explicit NeverStoredConfig(int suffix) : _suffix(suffix) {}
     std::string getConfigurationName() const { return "NeverStored_" + std::to_string(_suffix); }
     ConfigurationView& getView() { return view; }
     ConfigurationView const& getView() const { return view; }
@@ -246,7 +249,7 @@ BOOST_AUTO_TEST_CASE(empty_getversions_for_new_type) {
     int _suffix;
   };
 
-  int uniqueSuffix = rand() % 1000000;
+  int uniqueSuffix = rand() % 1000000;  // NOLINT
   auto cfg = std::make_shared<NeverStoredConfig>(uniqueSuffix);
 
   std::cout << "Step 1: Getting versions for never-stored type: " << cfg->getConfigurationName() << "\n";
@@ -436,3 +439,5 @@ BOOST_AUTO_TEST_CASE(multiple_config_types_same_version) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

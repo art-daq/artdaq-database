@@ -30,7 +30,7 @@ namespace debug {
 void Metadata();
 namespace detail {
 void Metadata();
-}
+}  // namespace detail
 }  // namespace debug
 
 }  // namespace configuration

@@ -174,7 +174,7 @@ int main(int argc, char* argv[]) try {
                            .append("-")
                            .append(options.operation())
                            .append("-")
-                           .append(basename(const_cast<char*>(file_src_name.c_str())))
+                           .append(basename(const_cast<char*>(file_src_name.c_str())))  // NOLINT
                            .append(".txt");
 
   db::write_buffer_to_file(returned, file_out_name);
@@ -185,4 +185,4 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cout << "Process exited with error: " << ::debug::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)

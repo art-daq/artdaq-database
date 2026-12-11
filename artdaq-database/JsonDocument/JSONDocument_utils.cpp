@@ -23,9 +23,9 @@ using artdaq::database::json::value_t;
 using artdaq::database::json::JsonReader;
 using artdaq::database::json::JsonWriter;
 
-using artdaq::database::Failure;
+using artdaq::database::Failure;  // NOLINT
 using artdaq::database::result_t;
-using artdaq::database::Success;
+using artdaq::database::Success;  // NOLINT
 
 using artdaq::database::docrecord::JSONDocument;
 using artdaq::database::docrecord::JSONDocumentBuilder;
@@ -427,7 +427,7 @@ std::string JSONDocument::value_at(JSONDocument const& document, std::size_t ind
 value_t& JSONDocument::findChildValue(path_t const& path) try {
   auto const& myslef = self();
 
-  return const_cast<value_t&>(myslef.findChildValue(path));
+  return const_cast<value_t&>(myslef.findChildValue(path));  // NOLINT
 } catch (std::exception& ex) {
   TLOG(42) << "findChildValue() Search failed; Error:" << ex.what();
   throw;
@@ -435,6 +435,7 @@ value_t& JSONDocument::findChildValue(path_t const& path) try {
 
 result_t JSONDocumentBuilder::SaveUndo() { return Success(); }
 
+// NOLINTNEXTLINE
 result_t JSONDocumentBuilder::CallUndo() noexcept try { return Success(); } catch (...) {
   return Failure();
 }

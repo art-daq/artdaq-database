@@ -9,14 +9,16 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct ErrorHandlingTestData {
   ErrorHandlingTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== ERROR HANDLING EXTENDED TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -26,7 +28,7 @@ struct ErrorHandlingTestData {
   int baseVersion;
 };
 
-ErrorHandlingTestData fixture;
+ErrorHandlingTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(error_handling_extended_test)
 
@@ -36,7 +38,7 @@ BOOST_AUTO_TEST_CASE(load_nonexistent_version_behavior) {
   auto ifc = DatabaseConfigurationInterface();
 
   struct UniqueConfigForLoad final : public ConfigurationBase {
-    std::string getConfigurationName() const { return "UniqueConfigForLoadTest_" + std::to_string(rand()); }
+    std::string getConfigurationName() const { return "UniqueConfigForLoadTest_" + std::to_string(rand()); }  // NOLINT
     ConfigurationView& getView() { return view; }
     ConfigurationView const& getView() const { return view; }
     ConfigurationView* getViewP() { return &view; }
@@ -231,7 +233,7 @@ BOOST_AUTO_TEST_CASE(get_versions_empty_config_type) {
   auto ifc = DatabaseConfigurationInterface();
 
   struct UniqueTestConfig final : public ConfigurationBase {
-    std::string getConfigurationName() const { return "UniqueTestConfigNoVersions_" + std::to_string(rand()); }
+    std::string getConfigurationName() const { return "UniqueTestConfigNoVersions_" + std::to_string(rand()); }  // NOLINT
     ConfigurationView& getView() { return view; }
     ConfigurationView const& getView() const { return view; }
     ConfigurationView* getViewP() { return &view; }
@@ -256,7 +258,7 @@ BOOST_AUTO_TEST_CASE(find_latest_version_no_versions) {
   auto ifc = DatabaseConfigurationInterface();
 
   struct UniqueTestConfig2 final : public ConfigurationBase {
-    std::string getConfigurationName() const { return "UniqueTestConfigNoLatest_" + std::to_string(rand()); }
+    std::string getConfigurationName() const { return "UniqueTestConfigNoLatest_" + std::to_string(rand()); }  // NOLINT
     ConfigurationView& getView() { return view; }
     ConfigurationView const& getView() const { return view; }
     ConfigurationView* getViewP() { return &view; }
@@ -341,3 +343,5 @@ BOOST_AUTO_TEST_CASE(concurrent_store_different_versions) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

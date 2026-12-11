@@ -24,10 +24,10 @@ constexpr auto port = 80;
 
 struct DBConfig final {
   DBConfig();
-  DBConfig(const std::string& uri_);
+  explicit DBConfig(const std::string& uri_);
 
   std::string uri;
-  const std::string connectionURI() const { return uri; };
+  std::string connectionURI() const { return uri; }
 };
 
 class UconDB final {
@@ -43,7 +43,7 @@ class UconDB final {
   explicit UconDB(DBConfig config, PassKeyIdiom const&);
 
   std::string& connection();
-  long timeout() const;
+  long timeout() const;  // NOLINT
   std::string const& authentication() const;
 
  private:

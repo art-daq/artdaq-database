@@ -20,10 +20,6 @@ using namespace artdaq::database;
 using namespace artdaq::database::configuration;
 
 namespace cf = artdaq::database::configuration;
-namespace db = artdaq::database;
-
-namespace apiliteral = artdaq::database::configapi::literal;
-namespace jsonliteral = artdaq::database::dataformats::literal;
 
 namespace artdaq {
 namespace database {
@@ -46,7 +42,7 @@ result_t opts::find_compositions_containing(ManageDocumentOperation const& optio
     results.swap(returnValue);
 
     return Success(results);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -68,7 +64,7 @@ result_t cf::json::find_compositions_containing(std::string const& task_payload)
     }
 
     return result;
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

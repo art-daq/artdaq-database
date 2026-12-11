@@ -33,6 +33,7 @@ bool FhiclWriter::write_data(jsn::object_t const& json_object, std::string& out)
   using artdaq::database::fhicl::fhicl_generator_grammar;
   using artdaq::database::fhicljson::valuetuple_t;
 
+  // NOLINTNEXTLINE
   auto get_SubNode = [](auto& parent, auto const& child_name) -> auto const& { return boost::get<jsn::object_t>(parent.at(child_name)); };
 
   auto const& data_node = get_SubNode(json_object, literal::data);

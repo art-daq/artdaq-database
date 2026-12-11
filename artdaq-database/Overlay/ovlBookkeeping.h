@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 class ovlBookkeeping final : public ovlKeyValue {
   using updates_t = array_t::container_type<ovlUpdate>;
@@ -50,7 +50,6 @@ class ovlBookkeeping final : public ovlKeyValue {
   ovlTimeStamp map_created(value_t& /*value*/);
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
   updates_t _updates;
   ovlTimeStamp _created;
@@ -61,7 +60,7 @@ result_t ovlBookkeeping::postUpdate(std::string const& name, T const& what) {
   confirm(!name.empty());
   confirm(what);
 
-  using namespace artdaq::database::result;
+  using namespace artdaq::database::result;  // NOLINT
 
   if (isReadonly()) return Failure(msg_IsReadonly);
 

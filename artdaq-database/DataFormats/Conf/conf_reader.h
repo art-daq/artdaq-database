@@ -21,7 +21,7 @@ struct ConfReader final {
 
 namespace debug {
 void ConfReader();
-}
+}  // namespace debug
 }  // namespace conf
 }  // namespace database
 }  // namespace artdaq

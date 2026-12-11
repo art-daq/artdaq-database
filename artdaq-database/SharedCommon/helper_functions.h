@@ -1,6 +1,8 @@
 #ifndef ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_HELPER_FUNCTIONS_H_
 #define ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_HELPER_FUNCTIONS_H_
 
+#include "artdaq-database/SharedCommon/shared_datatypes.h"
+
 #include <algorithm>
 #include <cassert>
 #include <chrono>
@@ -10,24 +12,22 @@
 #include <sstream>
 #include <string>
 
-#include "artdaq-database/SharedCommon/shared_datatypes.h"
-
 namespace debug {
 std::string getStackTrace();
-}
+}  // namespace debug
 
 #ifndef NDEBUG
 template <typename T>
 inline void confirm(std::unique_ptr<T> const& expr) {
   if (!expr) {
-    std::cerr << "Failed Assertion:" << ::debug::getStackTrace();
+    std::cerr << "Failed Assertion:" << ::debug::getStackTrace();  // NOLINT(runtime/output_format)
   }
   assert(expr);
 }
 
 inline void confirm(bool expr) {
   if (!expr) {
-    std::cerr << "Failed Assertion:" << ::debug::getStackTrace();
+    std::cerr << "Failed Assertion:" << ::debug::getStackTrace();  // NOLINT(runtime/output_format)
   }
   assert(expr);
 }
@@ -37,7 +37,7 @@ template <typename T>
 inline void confirm(std::unique_ptr<T> const& expr) {
   if (!expr) {
     auto msg = ::debug::getStackTrace();
-    std::cerr << "Failed Assertion:" << msg;
+    std::cerr << "Failed Assertion:" << msg;  // NOLINT(runtime/output_format)
     throw artdaq::database::runtime_exception("Failed assertion") << ::debug::getStackTrace();
   }
 }
@@ -45,7 +45,7 @@ inline void confirm(std::unique_ptr<T> const& expr) {
 inline void confirm(bool expr) {
   if (!expr) {
     auto msg = ::debug::getStackTrace();
-    std::cerr << "Failed Assertion:" << msg;
+    std::cerr << "Failed Assertion:" << msg;  // NOLINT(runtime/output_format)
     throw artdaq::database::runtime_exception("Failed assertion") << ::debug::getStackTrace();
   }
 }
@@ -66,7 +66,7 @@ bool useFakeTime(bool);
 std::string bool_(bool /*bool*/);
 
 std::string quoted_(std::string const& /*text*/, const char /*qchar*/ = '\"');
-std::string operator"" _quoted(const char* /*text*/, std::size_t);
+std::string operator""_quoted(const char* /*text*/, std::size_t);
 
 std::string debrace(std::string /*s*/);
 std::string dequote(std::string /*s*/);
@@ -104,7 +104,7 @@ std::string to_csv(T const& data) {
 
   if (data.empty()) return retvalue;
 
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   std::copy(data.begin(), data.end(), std::ostream_iterator<std::string>(oss, ","));
 
   retvalue = oss.str();

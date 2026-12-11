@@ -24,7 +24,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 using ovlVersion = ovlStringKeyValue<DOCUMENT_COMPARE_MUTE_VERSION>;
 using ovlVersionUPtr_t = std::unique_ptr<ovlVersion>;
@@ -73,7 +73,7 @@ using ovlUpdateEntryUPtr_t = std::unique_ptr<ovlUpdateEntry>;
 
 class ovlDatabaseRecord final : public ovlKeyValue {
  public:
-  ovlDatabaseRecord(value_t& record);
+  explicit ovlDatabaseRecord(value_t& record);
 
   // defaults
   ovlDatabaseRecord(ovlDatabaseRecord&&) = default;

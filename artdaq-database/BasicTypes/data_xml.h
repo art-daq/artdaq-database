@@ -40,7 +40,7 @@ std::ostream& operator<<(std::ostream&, artdaq::database::basictypes::XmlData co
 
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::basictypes::XmlData& r) {
-  std::ostringstream s;
+  std::ostringstream s;  // NOLINT
   s << r;
   msg_append(s.str().c_str());
   return *this;

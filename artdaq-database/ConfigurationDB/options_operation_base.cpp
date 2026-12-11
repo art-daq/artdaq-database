@@ -202,7 +202,7 @@ std::string OperationBase::_getProviderFromURI() {
 
 int OperationBase::readProgramOptions(bpo::variables_map const& vm) {
   if (vm.count("help") != 0u) {
-    std::cout << makeProgramOptions() << "\n";
+    std::cout << makeProgramOptions() << "\n";  // NOLINT(runtime/output_format)
     return process_exit_code::HELP;
   }
 
@@ -242,6 +242,7 @@ int OperationBase::readProgramOptions(bpo::variables_map const& vm) {
   */
 
   if (vm.count(apiliteral::option::operation) == 0u) {
+    // NOLINTNEXTLINE(runtime/output_format)
     std::cerr << "Exception from command line processing in " << _process_name << ": no database operation given.\n"
               << "For usage and an options list, please do '" << _process_name << " --help"
               << "'.\n";
@@ -283,22 +284,22 @@ void OperationBase::readJsonData(JsonData const& data) {
   try {
     provider(_getProviderFromURI());
     // provider(boost::get<std::string>(filterAST.at(apiliteral::option::provider)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     operation(boost::get<std::string>(filterAST.at(apiliteral::option::operation)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     format(boost::get<std::string>(filterAST.at(apiliteral::option::format)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     collection(boost::get<std::string>(filterAST.at(apiliteral::option::collection)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
@@ -307,7 +308,7 @@ void OperationBase::readJsonData(JsonData const& data) {
     if (!filter_object.empty() && JsonWriter{}.write(filter_object, filter_string)) {
       queryFilter(filter_string);
     }
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 }
 

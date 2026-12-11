@@ -18,7 +18,7 @@ namespace artdaq {
 namespace database {
 namespace docrecord {
 class JSONDocument;
-}
+}  // namespace docrecord
 
 namespace filesystem {
 namespace index {
@@ -29,7 +29,7 @@ using artdaq::database::json::object_t;
 
 class SearchIndex final {
  public:
-  SearchIndex(boost::filesystem::path const&);
+  explicit SearchIndex(boost::filesystem::path const&);
   ~SearchIndex();
 
   static std::mutex& getMutexForPath(boost::filesystem::path const& path);
@@ -88,13 +88,11 @@ class SearchIndex final {
                                                                                          std::string const&) const;
   std::vector<std::string> _filtered_attribute_list(std::string const& attribute, std::string const& attribute_begins_with) const;
 
- private:
   bool _open(boost::filesystem::path const&);
   bool _create(boost::filesystem::path const&);
   bool _close();
   bool _rebuild(boost::filesystem::path const&);
 
- private:
   object_t _index;
   boost::filesystem::path _path;
   bool _isDirty;
@@ -126,7 +124,7 @@ void SearchIndex::_make_unique_sorted(jsn::array_t& ouids) const {
 
 namespace debug {
 void enable();
-}
+}  // namespace debug
 }  // namespace index
 }  // namespace filesystem
 }  // namespace database

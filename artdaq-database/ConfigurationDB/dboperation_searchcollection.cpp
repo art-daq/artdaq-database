@@ -35,7 +35,7 @@ result_t opts::search_collection(ManageDocumentOperation const& options, std::st
   try {
     detail::search_collection(options, results);
     return Success(results);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -53,7 +53,7 @@ result_t json::search_collection(std::string const& query_payload) noexcept {
 
     detail::search_collection(options, returnValue);
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

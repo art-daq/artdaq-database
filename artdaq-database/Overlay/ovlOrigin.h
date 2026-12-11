@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 using ovlRawData = ovlStringKeyValue<DOCUMENT_COMPARE_MUTE_RAWDATA>;
 using ovlRawDataUPtr_t = std::unique_ptr<ovlRawData>;
@@ -51,7 +51,6 @@ class ovlOrigin final : public ovlKeyValue {
 
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
   ovlTimeStamp _created;
   ovlRawDataListUPtr_t _rawdatalist;

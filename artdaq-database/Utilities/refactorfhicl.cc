@@ -1,13 +1,3 @@
-#include <fstream>
-#include <iostream>
-
-#include <boost/any.hpp>
-#include <boost/exception/diagnostic_information.hpp>
-#include <boost/program_options.hpp>
-#include <cstddef>
-#include <iterator>
-#include <regex>
-
 #include "artdaq-database/SharedCommon/fileststem_functions.h"
 #include "artdaq-database/SharedCommon/printStackTrace.h"
 #include "artdaq-database/SharedCommon/process_exit_codes.h"
@@ -17,10 +7,19 @@
 #include "fhiclcpp/parse.h"
 #include "fhiclcpp/parse_shims.h"
 
+#include <boost/any.hpp>
+#include <boost/exception/diagnostic_information.hpp>
+#include <boost/program_options.hpp>
+#include <cstddef>
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <regex>
+
 using namespace fhicl;
 namespace bpo = boost::program_options;
 
-auto target_path = std::string{"../refactored"};
+auto target_path = std::string{"../refactored"};  // NOLINT
 
 auto lookup_version = [](auto const& name, auto const& buffer) {
   static constexpr auto version_prefix = "_v";
@@ -164,7 +163,8 @@ int main(int argc, char* argv[]) try {
     size_t offset = 0;
 
     while (std::regex_search(begin, conf.cend(), match, regex)) {
-      conf.replace(offset + match.position(), match.length(), "fhicl_pound_include_" + std::to_string(idx++) + ":");
+      conf.replace(offset + match.position(), match.length(),
+                   "fhicl_pound_include_" + std::to_string(idx++) + ":");  // NOLINT(runtime/increment_decrement)
       offset += match.position() + match.length();
       std::advance(begin, match.position() + match.length());
     }
@@ -221,4 +221,4 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cerr << "Process exited with error: " << ::debug::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)

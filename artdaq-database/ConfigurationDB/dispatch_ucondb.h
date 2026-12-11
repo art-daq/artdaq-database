@@ -48,7 +48,7 @@ JSONDocument readDbInfo(cf::ManageDocumentOperation const& /*options*/, JSONDocu
 }  // namespace ucon
 namespace debug {
 void UconDB();
-}
+}  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq

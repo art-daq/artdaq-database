@@ -27,7 +27,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, MongoDB>::readDocument(J
 
   try {
     collection_name = filter_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(13) << "MongoDB::readDocument() Filter must have the collection element.";
   }
 
@@ -70,7 +70,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
   auto filter_document = JSONDocument{};
   try {
     filter_document = arg.findChildDocument(jsonliteral::filter);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "MongoDB::writeDocument() No filter was found.";
   }
 
@@ -78,7 +78,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
 
   try {
     collection_name = user_document.findChild(jsonliteral::collection).value();
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "MongoDB::writeDocument() User document must have the collection "
                 "element.";
   }
@@ -86,7 +86,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
   if (collection_name.empty()) {
     try {
       collection_name = filter_document.findChild(jsonliteral::collection).value();
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(14) << "MongoDB::writeDocument() Filter should have the collection "
                   "element.";
     }
@@ -110,7 +110,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
     oid = extract_oid(oid_json);
     isNew = false;
     TLOG(14) << "MongoDB::writeDocument() Using provided oid=<" << oid << ">";
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "MongoDB::writeDocument() No filter found; filter_document =<" << filter_document << ">";
   }
 
@@ -147,7 +147,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
         auto entity_item = JSONDocument::value_at(entities_doc, 0);
         auto entity_json = JSONDocument{entity_item};
         entity_value = entity_json.findChild(jsonliteral::name).value();
-      } catch (...) {
+      } catch (...) {  // NOLINT
         TLOG(14) << "MongoDB::writeDocument() Could not extract entity name";
       }
 
@@ -173,7 +173,7 @@ object_id_t StorageProvider<JSONDocument, MongoDB>::writeDocument(JSONDocument c
       TLOG(14) << "MongoDB::writeDocument() No duplicate found, proceeding with insert";
     } catch (runtime_error const&) {
       throw;
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(14) << "MongoDB::writeDocument() Could not check for semantic duplicates, proceeding with insert";
     }
 

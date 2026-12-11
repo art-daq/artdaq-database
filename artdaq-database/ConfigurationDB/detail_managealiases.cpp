@@ -1,19 +1,13 @@
-#include "artdaq-database/ConfigurationDB/common.h"
-
-#include "artdaq-database/ConfigurationDB/dboperation_managealiases.h"
-
-#include "artdaq-database/ConfigurationDB/shared_helper_functions.h"
-#include "artdaq-database/DataFormats/shared_literals.h"
-#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
-
-#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
-
 #include "artdaq-database/BasicTypes/basictypes.h"
+#include "artdaq-database/ConfigurationDB/common.h"
+#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
+#include "artdaq-database/ConfigurationDB/dboperation_managealiases.h"
+#include "artdaq-database/ConfigurationDB/options_operations.h"
+#include "artdaq-database/ConfigurationDB/shared_helper_functions.h"
 #include "artdaq-database/DataFormats/Json/json_common.h"
 #include "artdaq-database/DataFormats/shared_literals.h"
-
-#include "artdaq-database/ConfigurationDB/options_operations.h"
 #include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
+#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
 
 #include <map>
 #include <string>

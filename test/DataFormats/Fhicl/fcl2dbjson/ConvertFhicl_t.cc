@@ -154,7 +154,7 @@ bool test_convert2fcl(std::string const& input, std::string const& compare, std:
     std::cerr << "input:\n" << input << "\n";
     std::cerr << "output:\n" << output << "\n";
     return false;
-  };
+  }
 
   if (output == compare) {
     return true;
@@ -235,7 +235,7 @@ bool test_roundconvertfcl(std::string const& input, std::string const& compare, 
       std::cerr << "tmp:\n" << tmp << "\n";
       std::cerr << "output:\n" << output << "\n";
       return false;
-    };
+    }
 
     std::cout << "json_to_fhicl succeeded.\n";
 
@@ -302,7 +302,7 @@ bool test_roundconvertjson(std::string const& input, std::string const& compare,
       std::cerr << "tmp:\n" << tmp << "\n";
       std::cerr << "output:\n" << output << "\n";
       return false;
-    };
+    }
 
     std::cout << "fhicl_to_json succeeded.\n";
 

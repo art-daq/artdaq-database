@@ -3,7 +3,7 @@
 
 #include <string>
 
-using namespace std::string_literals;
+using namespace std::string_literals;  // NOLINT
 
 namespace artdaq {
 namespace database {

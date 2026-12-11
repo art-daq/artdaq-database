@@ -21,7 +21,7 @@ struct ConfWriter final {
 
 namespace debug {
 void ConfWriter();
-}
+}  // namespace debug
 }  // namespace conf
 }  // namespace database
 }  // namespace artdaq

@@ -8,7 +8,7 @@ namespace dispatch {
 template <typename R>
 struct Functor {
   virtual R invoke() = 0;
-  virtual ~Functor() {};
+  virtual ~Functor() {}
 };
 
 template <typename R>
@@ -16,7 +16,7 @@ class RFunctor : public Functor<R> {
  public:
   typedef R (*FP)();
 
-  RFunctor(FP fp) : _fp{fp} {}
+  explicit RFunctor(FP fp) : _fp{fp} {}
 
   R invoke() override final { return _fp(); }
 

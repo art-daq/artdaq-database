@@ -52,6 +52,7 @@ bool FhiclReader::read_data(std::string const& in, jsn::object_t& json_object) {
 
     auto object = jsn::object_t();
 
+    // NOLINTNEXTLINE
     auto make_SubNode = [](auto& parent, auto const& child_name) -> auto& {
       parent[child_name] = jsn::object_t();
       return boost::get<jsn::object_t>(parent[child_name]);
@@ -74,7 +75,7 @@ bool FhiclReader::read_data(std::string const& in, jsn::object_t& json_object) {
     size_t offset = 0;
 
     while (std::regex_search(begin, conf.cend(), match, regex)) {
-      conf.replace(offset + match.position(), match.length(), "fhicl_pound_include_" + std::to_string(idx++) + ":");
+      conf.replace(offset + match.position(), match.length(), "fhicl_pound_include_" + std::to_string(idx++) + ":");  // NOLINT
       offset += match.position() + match.length();
       std::advance(begin, match.position() + match.length());
     }
@@ -152,7 +153,7 @@ bool FhiclReader::read_data(std::string const& in, jsn::object_t& json_object) {
   } catch (::fhicl::exception const& e) {
     TLOG(33) << "read_data() Caught fhicl::exception message=" << e.what();
 
-    std::cerr << "Caught fhicl::exception message=" << e.what() << "\n";
+    std::cerr << "Caught fhicl::exception message=" << e.what() << "\n";  // NOLINT(runtime/output_format)
     throw;
   }
 }
@@ -211,7 +212,7 @@ bool FhiclReader::read_comments(std::string const& in, jsn::array_t& json_array)
     return result;
 
   } catch (::fhicl::exception const& e) {
-    std::cerr << "Caught fhicl::exception message=" << e.what() << "\n";
+    std::cerr << "Caught fhicl::exception message=" << e.what() << "\n";  // NOLINT(runtime/output_format)
     throw;
   }
 }

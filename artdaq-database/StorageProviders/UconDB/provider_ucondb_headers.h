@@ -19,12 +19,12 @@ namespace dbuc = db::ucon;
 namespace dbucl = dbuc::literal;
 namespace jsonliteral = db::dataformats::literal;
 
-using artdaq::database::docrecord::JSONDocument;
-using artdaq::database::ucon::DBConfig;
-using artdaq::database::ucon::UconDB;
-using artdaq::database::ucon::UconDBSPtr_t;
+using artdaq::database::docrecord::JSONDocument;  // NOLINT
+using artdaq::database::ucon::DBConfig;           // NOLINT
+using artdaq::database::ucon::UconDB;             // NOLINT
+using artdaq::database::ucon::UconDBSPtr_t;       // NOLINT
 
-using artdaq::database::docrecord::JSONDocument;
-using artdaq::database::docrecord::JSONDocumentBuilder;
+using artdaq::database::docrecord::JSONDocument;         // NOLINT
+using artdaq::database::docrecord::JSONDocumentBuilder;  // NOLINT
 
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_STORAGEPROVIDERS_UCONDB_PROVIDER_UCONDB_HEADERS_H_

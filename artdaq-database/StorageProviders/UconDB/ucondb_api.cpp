@@ -71,7 +71,7 @@ std::list<std::string> dbuc::folders(const UconDBSPtr_t& provider) {
 
   ss.seekp(-1, ss.cur);
   ss << " ";  // skip last ]
-  char ch;
+  char ch = 0;
   ss >> ch;  // skip first [
 
   std::string s;
@@ -127,7 +127,7 @@ std::list<std::string> dbuc::tags(const UconDBSPtr_t& provider, std::string cons
 
   ss.seekp(-1, ss.cur);
   ss << " ";  // skip last ]
-  char ch;
+  char ch = 0;
   ss >> ch;  // skip first [
 
   std::string s;
@@ -183,7 +183,7 @@ std::list<std::string> dbuc::objects(const UconDBSPtr_t& provider, std::string c
 
   ss.seekp(-1, ss.cur);
   ss << " ";  // skip last ]
-  char ch;
+  char ch = 0;
   ss >> ch;  // skip first [
 
   std::string s;
@@ -255,7 +255,7 @@ result_t dbuc::get_object(const UconDBSPtr_t& provider, std::string const& folde
 }
 
 result_t dbuc::put_object(const UconDBSPtr_t& provider, std::string const& folder, std::string const& buffer, std::string const& object,
-                          long const tv, std::list<std::string> const& tags, std::string const& key) {
+                          long const tv, std::list<std::string> const& tags, std::string const& key) {  // NOLINT
   confirm(!folder.empty());
   confirm(!buffer.empty());
   confirm(!object.empty());
@@ -309,7 +309,7 @@ result_t dbuc::put_object(const UconDBSPtr_t& provider, std::string const& folde
   if (curl != nullptr) {
     if (CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, &data_write)) &&
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_READFUNCTION, &data_read)) &&
-        CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_HTTPAUTH, (long)CURLAUTH_DIGEST)) &&
+        CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_HTTPAUTH, (long)CURLAUTH_DIGEST)) &&  // NOLINT
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L)) &&
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L)) && CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_FILE, &oss)) &&
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_INFILE, &iss)) &&
@@ -368,7 +368,7 @@ result_t dbuc::create_folder(const UconDBSPtr_t& provider, std::string const& fo
   CURL* curl = curl_easy_init();
   if (curl != nullptr) {
     if (CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, &data_write)) &&
-        CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_HTTPAUTH, (long)CURLAUTH_DIGEST)) &&
+        CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_HTTPAUTH, (long)CURLAUTH_DIGEST)) &&  // NOLINT
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L)) &&
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L)) && CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_FILE, &ss)) &&
         CURLE_OK == (code = curl_easy_setopt(curl, CURLOPT_TIMEOUT, provider->timeout())) &&

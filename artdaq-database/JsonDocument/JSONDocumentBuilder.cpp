@@ -1,11 +1,11 @@
 #include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
+#include "artdaq-database/JsonDocument/common.h"
 
 #include <algorithm>
 #include <list>
 #include <memory>
 #include <string>
 #include <utility>
-#include "artdaq-database/JsonDocument/common.h"
 
 #ifdef TRACE_NAME
 #undef TRACE_NAME
@@ -14,7 +14,7 @@
 #define TRACE_NAME "JSONDocumentBuilder.cpp"
 
 using artdaq::database::result_t;
-using artdaq::database::ThrowOnFailure;
+using artdaq::database::ThrowOnFailure;  // NOLINT
 using artdaq::database::json::value_t;
 
 using artdaq::database::docrecord::JSONDocument;

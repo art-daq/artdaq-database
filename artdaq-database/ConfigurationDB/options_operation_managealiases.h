@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace basictypes {
 struct JsonData;
-}
+}  // namespace basictypes
 
 namespace configuration {
 
@@ -25,7 +25,7 @@ using artdaq::database::configuration::options::data_format_t;
 
 class ManageAliasesOperation final : public OperationBase {
  public:
-  ManageAliasesOperation(std::string const&);
+  explicit ManageAliasesOperation(std::string const&);
 
   std::string const& version() const;
   std::string const& version(std::string const&);
@@ -72,13 +72,13 @@ class ManageAliasesOperation final : public OperationBase {
 namespace debug {
 namespace options {
 void ManageAliases();
-}
+}  // namespace options
 }  // namespace debug
 
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq
-namespace {
+namespace {  // NOLINT
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configuration::ManageAliasesOperation& r) {
   std::ostringstream s;
@@ -86,5 +86,6 @@ inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configur
   msg_append(s.str().c_str());
   return *this;
 }
+// NOLINTNEXTLINE
 }  // namespace
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_CONFIGURATIONDB_OPTIONS_OPERATION_MANAGEALIASES_H_

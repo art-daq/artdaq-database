@@ -27,14 +27,11 @@ using namespace artdaq::database;
 using namespace artdaq::database::configuration;
 
 namespace cf = artdaq::database::configuration;
-namespace db = artdaq::database;
-namespace jsn = artdaq::database::json;
 
 using Options = cf::ManageDocumentOperation;
 using artdaq::database::docrecord::JSONDocument;
 
 namespace apiliteral = artdaq::database::configapi::literal;
-namespace jsonliteral = artdaq::database::dataformats::literal;
 
 using provider_call_returnslist_t = std::vector<JSONDocument> (*)(Options const&, JSONDocument const&);
 
@@ -46,7 +43,7 @@ void validate_dbprovider_name(std::string const& name) {
     throw runtime_error("validate_dbprovider_name") << "Unknown provider name=<" << name << ">.";
   }
 }
-
+// NOLINTNEXTLINE
 }  // namespace
 
 namespace artdaq {

@@ -41,7 +41,7 @@ std::ostream& operator<<(std::ostream&, artdaq::database::basictypes::FhiclData 
 
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::basictypes::FhiclData& r) {
-  std::ostringstream s;
+  std::ostringstream s;  // NOLINT
   s << r;
   msg_append(s.str().c_str());
   return *this;

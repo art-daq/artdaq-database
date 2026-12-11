@@ -5,6 +5,8 @@
 #include "artdaq-database/JsonDocument/JSONDocument.h"
 #include "artdaq-database/SharedCommon/shared_exceptions.h"
 
+#include <vector>
+
 namespace cf = artdaq::database::configuration;
 namespace prov = artdaq::database::configuration::mongo;
 using artdaq::database::docrecord::JSONDocument;
@@ -13,6 +15,7 @@ namespace {
 [[noreturn]] void unsupported(const char* fn) {
   throw artdaq::database::runtime_error(fn) << "artdaq-database was built without MongoDB support (WITH_MONGODB=OFF).";
 }
+// NOLINTNEXTLINE
 }  // namespace
 
 void prov::writeDocument(cf::ManageDocumentOperation const&, JSONDocument const&) { unsupported("writeDocument"); }

@@ -49,7 +49,7 @@ JSONDocument readDbInfo(cf::ManageDocumentOperation const& /*options*/, JSONDocu
 
 namespace debug {
 void FileSystemDB();
-}
+}  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq

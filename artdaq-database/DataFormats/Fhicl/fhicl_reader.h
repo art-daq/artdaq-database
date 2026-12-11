@@ -29,7 +29,7 @@ namespace artdaq {
 namespace database {
 namespace fhicl {
 
-using namespace boost::spirit;
+using namespace boost::spirit;  // NOLINT
 
 using comment_t = std::string;
 using linenum_t = integer;
@@ -119,7 +119,7 @@ struct FhiclReader final {
 
 namespace debug {
 void FhiclReader();
-}
+}  // namespace debug
 }  // namespace fhicl
 }  // namespace database
 }  // namespace artdaq

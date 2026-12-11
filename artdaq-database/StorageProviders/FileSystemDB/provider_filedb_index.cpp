@@ -63,7 +63,7 @@ SearchIndex::~SearchIndex() {
   try {
     _close();
     TLOG(13) << "SearchIndex::~SearchIndex() Releasing lock for path=<" << _path.c_str() << ">";
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(20) << "Exception in StorageProvider::FileSystemDB::~SearchIndex() " << ::debug::current_exception_diagnostic_information();
   }
 }
@@ -112,12 +112,12 @@ std::vector<object_id_t> SearchIndex::findDocumentIDs(JSONDocument const& search
   auto criteria_count = int{0};
 
   for (auto const& search_criterion : search_ast) {
-    if (search_criterion.value.type() == typeid(std::string)) {
+    if (search_criterion.value.type() == typeid(std::string)) {  // NOLINT
       auto const& value = boost::get<std::string>(search_criterion.value);
       auto matches = (this->*runMatchingFunction(search_criterion.key))(value);
       ++criteria_count;
       ouids.insert(ouids.end(), matches.begin(), matches.end());
-    } else if (search_criterion.value.type() == typeid(jsn::object_t)) {
+    } else if (search_criterion.value.type() == typeid(jsn::object_t)) {  // NOLINT
       auto const& value = boost::get<jsn::object_t>(search_criterion.value);
       auto writer = JsonWriter{};
       auto json = std::string();
@@ -215,7 +215,7 @@ std::vector<std::pair<std::string, std::string>> SearchIndex::findVersionsByGlob
     TLOG(15) << "StorageProvider::FileSystemDB::index::findVersionsByGlobalConfigName()"
              << " Found global configuration filter=<" << configNameFilter << ">.";
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   return _indexed_filtered_innerjoin_over_ouid(apiliteral::filter::version, apiliteral::filter::configurations, configNameFilter);
@@ -245,7 +245,7 @@ std::vector<std::pair<std::string, std::string>> SearchIndex::findVersionsByEnti
     TLOG(15) << "StorageProvider::FileSystemDB::index::findVersionsByEntityName()"
              << " Found entity filter=<" << entityNameFilter << ">.";
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   return _indexed_filtered_innerjoin_over_ouid(apiliteral::filter::version, apiliteral::filter::entities, entityNameFilter);
@@ -274,7 +274,7 @@ std::vector<std::string> SearchIndex::findEntities(JSONDocument const& search) {
 
     TLOG(15) << "StorageProvider::FileSystemDB::index::findEntities() Found filter=<" << entityNameFilter << ">.";
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   return _filtered_attribute_list(apiliteral::filter::entities, entityNameFilter);
@@ -300,7 +300,7 @@ std::vector<std::pair<std::string, std::string>> SearchIndex::findAllGlobalConfi
   try {
     configFilter = boost::get<std::string>(search_ast.at(apiliteral::filter::configurations));
     TLOG(15) << "StorageProvider::FileSystemDB::index::findAllGlobalConfigurations() Found filter=<" << configFilter << ">.";
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   return _indexed_filtered_innerjoin_over_ouid(apiliteral::filter::entities, apiliteral::filter::configurations, configFilter);
@@ -326,7 +326,7 @@ std::vector<std::string> SearchIndex::getConfigurationAssignedTimestamps(JSONDoc
   try {
     configFilter = boost::get<std::string>(search_ast.at(apiliteral::filter::configurations));
     TLOG(15) << "StorageProvider::FileSystemDB::index::getConfigurationAssignedTimestamps() Found filter=<" << configFilter << ">.";
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
@@ -394,7 +394,7 @@ bool SearchIndex::addDocument(JSONDocument const& document, object_id_t const& o
         auto entity_name = boost::get<std::string>(boost::get<jsn::object_t>(entity).at(jsonliteral::name));
         _addEntity(ouid, entity_name);
       }
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(15) << "StorageProvider::FileSystemDB::index::addDocument() Failed to add entities.";
     }
 
@@ -405,7 +405,7 @@ bool SearchIndex::addDocument(JSONDocument const& document, object_id_t const& o
         auto alias_name = boost::get<std::string>(boost::get<jsn::object_t>(alias).at(jsonliteral::name));
         _addVersionAlias(ouid, alias_name);
       }
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(15) << "StorageProvider::FileSystemDB::index::addDocument() Failed to add aliases.";
     }
 
@@ -415,13 +415,13 @@ bool SearchIndex::addDocument(JSONDocument const& document, object_id_t const& o
         auto run_name = boost::get<std::string>(boost::get<jsn::object_t>(run).at(jsonliteral::name));
         _addRun(ouid, run_name);
       }
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(15) << "StorageProvider::FileSystemDB::index::addDocument() Failed to add run.";
     }
 
     return true;
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     for (auto const& kvp : doc_ast) {
       TLOG(15) << "StorageProvider::FileSystemDB::index::addDocument() key=<" << kvp.key << ">";
     }
@@ -484,7 +484,7 @@ bool SearchIndex::removeDocument(JSONDocument const& document, object_id_t const
     }
     return true;
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     for (auto const& kvp : doc_ast) {
       TLOG(15) << "StorageProvider::FileSystemDB::index::removeDocument() key=<" << kvp.key << ">";
     }
@@ -500,7 +500,7 @@ bool SearchIndex::_create(boost::filesystem::path const& index_path) {
     auto json = std::string{apiliteral::empty_filesystem_index};
 
     return db::write_buffer_to_file(json, {index_path.c_str()});
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(21) << "Exception in StorageProvider::FileSystemDB::SearchIndex::_create() " << ::debug::current_exception_diagnostic_information();
     return false;
   }
@@ -588,7 +588,7 @@ bool SearchIndex::_rebuild(boost::filesystem::path const& index_path) {
     _isOpen = true;
 
     return true;
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(23) << "StorageProvider::FileSystemDB::index::_rebuild() Failed to "
                 "rebuild SearchIndex; error:"
              << ::debug::current_exception_diagnostic_information();
@@ -619,7 +619,7 @@ bool SearchIndex::_close() {
     TLOG(14) << "StorageProvider::FileSystemDB::index::_close() Closed SearchIndex.";
 
     return result;
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(14) << "StorageProvider::FileSystemDB::index::_close() Failed to write SearchIndex; error:"
              << ::debug::current_exception_diagnostic_information();
     return false;
@@ -638,7 +638,7 @@ void SearchIndex::_addVersion(object_id_t const& ouid, std::string const& versio
 
   auto& version_ouid_list = versions[version];
 
-  if (version_ouid_list.type() == typeid(bool)) {
+  if (version_ouid_list.type() == typeid(bool)) {  // NOLINT
     version_ouid_list = jsn::array_t{};
   }
 
@@ -671,7 +671,7 @@ void SearchIndex::_addConfiguration(object_id_t const& ouid, std::string const& 
   auto& configurations = boost::get<jsn::object_t>(_index.at(apiliteral::filter::configurations));
   auto& configuration_ouid_list = configurations[configuration];
 
-  if (configuration_ouid_list.type() == typeid(bool)) {
+  if (configuration_ouid_list.type() == typeid(bool)) {  // NOLINT
     configuration_ouid_list = jsn::array_t{};
   }
 
@@ -692,7 +692,7 @@ void SearchIndex::_addConfigurationAssigned(timestamp_t const& timespamp, std::s
   auto& configurations = boost::get<jsn::object_t>(_index.at("configurations.assigned"));
   auto& configuration_timestamp_list = configurations[configuration];
 
-  if (configuration_timestamp_list.type() == typeid(bool)) {
+  if (configuration_timestamp_list.type() == typeid(bool)) {  // NOLINT
     configuration_timestamp_list = jsn::array_t{};
   }
 
@@ -713,7 +713,7 @@ void SearchIndex::_addEntity(object_id_t const& ouid, std::string const& entity)
   auto& entities = boost::get<jsn::object_t>(_index.at(apiliteral::filter::entities));
   auto& entity_ouid_list = entities[entity];
 
-  if (entity_ouid_list.type() == typeid(bool)) {
+  if (entity_ouid_list.type() == typeid(bool)) {  // NOLINT
     entity_ouid_list = jsn::array_t{};
   }
 
@@ -734,7 +734,7 @@ void SearchIndex::_addVersionAlias(object_id_t const& ouid, std::string const& v
   auto& aliases = boost::get<jsn::object_t>(_index.at(apiliteral::filter::version_aliases));
   auto& alias_ouid_list = aliases[veralias];
 
-  if (alias_ouid_list.type() == typeid(bool)) {
+  if (alias_ouid_list.type() == typeid(bool)) {  // NOLINT
     alias_ouid_list = jsn::array_t{};
   }
 
@@ -755,7 +755,7 @@ void SearchIndex::_addRun(object_id_t const& ouid, std::string const& run) {
   auto& runs = boost::get<jsn::object_t>(_index.at(apiliteral::filter::runs));
   auto& runs_ouid_list = runs[run];
 
-  if (runs_ouid_list.type() == typeid(bool)) {
+  if (runs_ouid_list.type() == typeid(bool)) {  // NOLINT
     runs_ouid_list = jsn::array_t{};
   }
 
@@ -1076,7 +1076,7 @@ std::vector<object_id_t> SearchIndex::_matchObjectIds(std::string const& objecti
       TLOG(26) << "StorageProvider::FileSystemDB::index::_matchObjectIds() found ouid=<" << ouid.c_str() << ">.";
       ouids.push_back(ouid);
     }
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(26) << "StorageProvider::FileSystemDB::index::_matchObjectIds() has no $in";
   }
 
@@ -1084,7 +1084,7 @@ std::vector<object_id_t> SearchIndex::_matchObjectIds(std::string const& objecti
     auto ouid = boost::get<std::string>(boost::get<jsn::object_t>(objectids_ast).at(jsonliteral::oid));
     TLOG(26) << "StorageProvider::FileSystemDB::index::_matchObjectIds() found ouid=<" << ouid.c_str() << ">.";
     ouids.push_back(ouid);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(26) << "StorageProvider::FileSystemDB::index::_matchObjectIds() has no $oid";
   }
 
@@ -1217,7 +1217,8 @@ std::vector<std::string> SearchIndex::_filtered_attribute_list(std::string const
       return false;
     }
 
-    auto first(std::begin(attribute_begins_with)), last(std::end(attribute_begins_with));
+    auto first(std::begin(attribute_begins_with));
+    auto last(std::end(attribute_begins_with));
 
     if (attribute_begins_with.back() != '*') {
       if (value.size() == attribute_begins_with.size() && std::equal(first, last, value.begin())) {
@@ -1260,7 +1261,8 @@ std::vector<std::pair<std::string, std::string>> SearchIndex::_indexed_filtered_
       return false;
     }
 
-    auto first(std::begin(right_begins_with)), last(std::end(right_begins_with));
+    auto first(std::begin(right_begins_with));
+    auto last(std::end(right_begins_with));
 
     if (right_begins_with.back() != '*') {
       if (value.size() == right_begins_with.size() && std::equal(first, last, value.begin())) {

@@ -6,9 +6,9 @@
 #include "TRACE/trace.h"
 
 #include <boost/program_options.hpp>
-#include <string>
 #include <list>
 #include <memory>
+#include <string>
 #include <tuple>
 
 namespace bpo = boost::program_options;
@@ -17,7 +17,7 @@ namespace artdaq {
 namespace database {
 namespace basictypes {
 struct JsonData;
-}
+}  // namespace basictypes
 
 namespace configuration {
 namespace apiliteral = artdaq::database::configapi::literal;
@@ -33,7 +33,7 @@ class BulkOperations final {
   using iterator = std::list<std::tuple<std::string, OperationBaseUPtr>>::iterator;
   using const_iterator = std::list<std::tuple<std::string, OperationBaseUPtr>>::const_iterator;
 
-  BulkOperations(std::string);
+  explicit BulkOperations(std::string);
 
   std::string const& bulkOperations() const;
   std::string const& bulkOperations(std::string const&);
@@ -67,12 +67,12 @@ class BulkOperations final {
 namespace debug {
 namespace options {
 void BulkOperations();
-}
+}  // namespace options
 }  // namespace debug
 }  // namespace configuration
 }  // namespace database
 }  // namespace artdaq
-namespace {
+namespace {  // NOLINT
 template <>
 inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configuration::BulkOperations& r) {
   std::ostringstream s;
@@ -80,5 +80,6 @@ inline TraceStreamer& TraceStreamer::operator<<(const artdaq::database::configur
   msg_append(s.str().c_str());
   return *this;
 }
+// NOLINTNEXTLINE
 }  // namespace
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_CONFIGURATIONDB_OPTIONS_OPERATION_BULKOPERATIONS_H_

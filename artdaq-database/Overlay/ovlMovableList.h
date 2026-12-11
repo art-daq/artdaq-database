@@ -11,7 +11,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 template <typename T, std::uint32_t mask>
 class ovlMovableList final : public ovlKeyValue {
@@ -44,7 +44,6 @@ class ovlMovableList final : public ovlKeyValue {
   List_t make_list(array_t& /*list*/);
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
 
   List_t _active;
@@ -69,7 +68,7 @@ bool ovlMovableList<T, mask>::init(value_t& parent) try {
   if (obj.count(jsonliteral::history) == 0) obj[jsonliteral::history] = array_t{};
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }
@@ -140,7 +139,7 @@ result_t ovlMovableList<T, mask>::remove(ElementUPtr_t& oldEntry) {
 
 template <typename T, std::uint32_t mask>
 std::string ovlMovableList<T, mask>::to_string() const {
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "{" << quoted_(key()) << ": {";
 
   oss << quoted_(jsonliteral::active) << ": [";
@@ -169,7 +168,7 @@ template <typename T, std::uint32_t mask>
 result_t ovlMovableList<T, mask>::operator==(ovlMovableList const& other) const {
   if ((useCompareMask() & mask) == mask) return Success();
 
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "\n " << key() << "nodes disagree.";
   auto noerror_pos = oss.tellp();
 
@@ -179,7 +178,7 @@ result_t ovlMovableList<T, mask>::operator==(ovlMovableList const& other) const 
   auto key_name = key();
 
   if (oss.tellp() == noerror_pos &&
-      std::equal(_active.cbegin(), _active.end(), other._active.cbegin(), [&oss, &key_name](auto const& first, auto const& second) -> bool {
+      std::equal(_active.cbegin(), _active.end(), other._active.cbegin(), [&oss, &key_name](auto const& first, auto const& second) {
         auto result = first == second;
         if (result.first) return true;
         oss << "\n  " << key_name << " different: self,other=" << first.to_string() << "," << second.to_string();

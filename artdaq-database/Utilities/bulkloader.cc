@@ -113,6 +113,7 @@ int main(int argc, char* argv[]) try {
   auto const stropts = options1.writeJsonData();
 
   for (std::size_t i = 0; i < nproc; i++) {
+    // NOLINTNEXTLINE
     workers.emplace_back([&file_names, &file_names_mutex, &loaded_file_count, &total_error_count, stropts]() {
       auto file_name = std::string{};
       auto entity = std::string{jsonliteral::notprovided};
@@ -145,7 +146,9 @@ int main(int argc, char* argv[]) try {
             options.entity(jsonliteral::schema);
           }
 
-          if (write_document(options, file_name) != process_exit_code::SUCCESS) errorcount++;
+          if (write_document(options, file_name) != process_exit_code::SUCCESS) {
+            errorcount++;
+          }
 
           filecount++;
         }
@@ -191,7 +194,7 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cerr << "Process exited with exception: " << boost::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)
 
 int write_document(Options const& options, std::string const& file_name) try {
   confirm(!file_name.empty());

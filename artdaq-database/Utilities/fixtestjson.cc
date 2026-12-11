@@ -79,6 +79,7 @@ int main(int argc, char* argv[]) try {
     confirm(false);
   }
 
+  // NOLINTNEXTLINE
   auto get_SubNode = [](auto& parent, auto const& child_name) -> auto& { return boost::get<jsn::object_t>(parent.at(child_name)); };
 
   auto& document = get_SubNode(doc_ast, literal::document);

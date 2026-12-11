@@ -11,7 +11,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 class ovlId final : public ovlKeyValue {
  public:
@@ -32,7 +32,6 @@ class ovlId final : public ovlKeyValue {
  private:
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
 };
 

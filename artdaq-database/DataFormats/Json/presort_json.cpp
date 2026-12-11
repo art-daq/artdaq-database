@@ -32,7 +32,8 @@ namespace {
 /// @brief Sort comparison functor for array elements by "name" field
 struct NameComparator {
   bool operator()(value_t const& a, value_t const& b) const {
-    std::string name_a, name_b;
+    std::string name_a;
+    std::string name_b;
 
     try {
       name_a = extract_name_from_ast(boost::get<object_t>(a));
@@ -50,6 +51,7 @@ struct NameComparator {
   }
 };
 
+// NOLINTNEXTLINE
 }  // anonymous namespace
 
 std::string presort_gui_json_by_name(std::string_view json) {

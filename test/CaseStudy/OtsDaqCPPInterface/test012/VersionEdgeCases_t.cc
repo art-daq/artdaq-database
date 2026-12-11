@@ -11,14 +11,16 @@
 #include <string>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
 
+// NOLINTBEGIN(runtime/output_format)
+
 struct VersionEdgeCasesTestData {
   VersionEdgeCasesTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     std::cout << "=== VERSION EDGE CASES TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n\n";
   }
@@ -28,7 +30,7 @@ struct VersionEdgeCasesTestData {
   int baseVersion;
 };
 
-VersionEdgeCasesTestData fixture;
+VersionEdgeCasesTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(version_edge_cases_test)
 
@@ -264,3 +266,5 @@ BOOST_AUTO_TEST_CASE(version_one_million) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

@@ -11,7 +11,7 @@ bool conf_to_json(std::string const&, std::string&);
 bool json_to_conf(std::string const&, std::string&);
 namespace debug {
 void enableConfJson();
-}
+}  // namespace debug
 }  // namespace confjson
 
 namespace conf {

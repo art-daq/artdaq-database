@@ -50,7 +50,7 @@ result_t opts::write_document(ManageDocumentOperation const& options, std::strin
   try {
     detail::write_document(options, conf);
     return Success(conf);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -59,7 +59,7 @@ result_t opts::read_document(ManageDocumentOperation const& options, std::string
   try {
     detail::read_document(options, conf);
     return Success(conf);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -70,7 +70,7 @@ result_t opts::find_versions(ManageDocumentOperation const& options) noexcept {
     detail::find_versions(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -82,7 +82,7 @@ result_t opts::find_entities(ManageDocumentOperation const& options) noexcept {
     detail::find_entities(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -94,7 +94,7 @@ result_t opts::add_entity(ManageDocumentOperation const& options) noexcept {
     detail::add_entity(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -106,7 +106,7 @@ result_t opts::remove_entity(ManageDocumentOperation const& options) noexcept {
     detail::remove_entity(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -118,7 +118,7 @@ result_t opts::mark_document_readonly(ManageDocumentOperation const& options) no
     detail::mark_document_readonly(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -130,7 +130,7 @@ result_t opts::mark_document_deleted(ManageDocumentOperation const& options) noe
     detail::mark_document_deleted(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -152,7 +152,7 @@ result_t json::write_document(std::string const& query_payload, std::string cons
 
     detail::write_document(options, database_format);
     return Success(database_format);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -174,7 +174,7 @@ result_t json::read_document(std::string const& query_payload, std::string& conf
     conf = database_format;
 
     return Success(conf);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -193,7 +193,7 @@ result_t json::find_versions(std::string const& query_payload) noexcept {
     detail::find_versions(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -212,7 +212,7 @@ result_t json::find_entities(std::string const& query_payload) noexcept {
     detail::find_entities(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -235,7 +235,7 @@ result_t json::add_entity(std::string const& query_payload) noexcept {
     detail::add_entity(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -254,7 +254,7 @@ result_t json::remove_entity(std::string const& query_payload) noexcept {
     detail::remove_entity(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -273,7 +273,7 @@ result_t json::mark_document_readonly(std::string const& query_payload) noexcept
     detail::mark_document_readonly(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }
@@ -290,7 +290,7 @@ result_t json::mark_document_deleted(std::string const& query_payload) noexcept 
     detail::mark_document_deleted(options, returnValue);
 
     return Success(returnValue);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     return Failure(::debug::current_exception_diagnostic_information());
   }
 }

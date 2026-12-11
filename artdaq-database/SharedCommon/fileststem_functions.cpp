@@ -1,3 +1,10 @@
+#include "artdaq-database/SharedCommon/common.h"
+
+#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
+#include "artdaq-database/SharedCommon/fileststem_functions.h"
+#include "artdaq-database/SharedCommon/helper_functions.h"
+#include "artdaq-database/SharedCommon/shared_exceptions.h"
+
 #include <libgen.h>
 #include <algorithm>
 #include <boost/filesystem.hpp>
@@ -7,13 +14,6 @@
 #include <list>
 #include <string>
 #include <vector>
-
-#include "artdaq-database/SharedCommon/common.h"
-
-#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
-#include "artdaq-database/SharedCommon/fileststem_functions.h"
-#include "artdaq-database/SharedCommon/helper_functions.h"
-#include "artdaq-database/SharedCommon/shared_exceptions.h"
 
 #ifdef TRACE_NAME
 #undef TRACE_NAME
@@ -48,14 +48,14 @@ std::vector<std::string> db::list_files(std::string const& path) {
 
 std::string db::collection_name_from_relative_path(std::string const& file_path_str) {
   auto file_path_copy = std::string{file_path_str};
-  auto* file_path = const_cast<char*>(file_path_copy.c_str());
+  auto* file_path = const_cast<char*>(file_path_copy.c_str());  // NOLINT
   auto names = std::list<std::string>{};
-  names.push_front(basename(file_path));
+  names.emplace_front(basename(file_path));
   char* parent = dirname(file_path);
-  names.push_front(basename(parent));
+  names.emplace_front(basename(parent));
 
   //  parent = dirname(parent);
-  //  names.push_front(basename(parent));
+  //  names.emplace_front(basename(parent));
 
   std::ostringstream oss;
   for (auto const& name : names) {
@@ -92,7 +92,7 @@ bool db::mkdir(std::string const& path) {
   auto cmd = std::string{"mkdir -p "};
   cmd.append(path);
 
-  return 0 == system(cmd.c_str());
+  return 0 == system(cmd.c_str());  // NOLINT
 }
 
 bool db::mkdirfile(std::string const& file) {
@@ -100,7 +100,7 @@ bool db::mkdirfile(std::string const& file) {
 
   auto tmp = std::string{file};
 
-  return mkdir(dirname(const_cast<char*>(tmp.c_str())));
+  return mkdir(dirname(const_cast<char*>(tmp.c_str())));  // NOLINT
 }
 
 bool db::write_buffer_to_file(std::string const& buffer, std::string const& file_out_name) try {
@@ -116,7 +116,7 @@ bool db::write_buffer_to_file(std::string const& buffer, std::string const& file
   std::copy(buffer.begin(), buffer.end(), std::ostream_iterator<char>(os));
   os.close();
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   std::ostringstream oss;
   oss << "Failed to write a data file, fiel=" << file_out_name << ";\n";
   oss << ::debug::current_exception_diagnostic_information();
@@ -143,7 +143,7 @@ bool db::read_buffer_from_file(std::string& buffer, std::string const& file_in_n
   buffer = ss.str();
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   std::ostringstream oss;
   oss << "Failed to read a data file, file=" << file_in_name << ";\n";
   oss << ::debug::current_exception_diagnostic_information();
@@ -165,13 +165,14 @@ void db::delete_temp_dir(std::string const& tmp_dir_name) {
   confirm(!tmp_dir_name.empty());
 
   auto prefix = std::string{apiliteral::tmpdirprefix};
-  auto first(std::begin(prefix)), last(std::end(prefix));
+  auto first(std::begin(prefix));
+  auto last(std::end(prefix));
 
   confirm(tmp_dir_name.size() >= prefix.size() && std::equal(first, last, tmp_dir_name.begin()));
 
   auto system_cmd = std::string{"rm -rf "}.append(tmp_dir_name);
 
-  if (0 != system(system_cmd.c_str())) {
+  if (0 != system(system_cmd.c_str())) {  // NOLINT
     throw runtime_error("delete_temp_dir") << "delete_temp_dir: Unable to delete a temp directory; system_cmd=" << system_cmd;
   }
 }
@@ -188,7 +189,7 @@ std::string const& db::dir_to_tarbzip2base64(std::string const& tmp_dir_name, st
   oss << "tar cjf - " << tmp_dir_name << "/* -C " << tmp_dir_name << " 2>/dev/null";
   oss << "|base64 --wrap=0 > " << bzip2base64;
 
-  if (0 != system(oss.str().c_str())) {
+  if (0 != system(oss.str().c_str())) {  // NOLINT
     throw runtime_error("dir_to_tarbzip2base64") << "dir_to_tarbzip2base64: Unable to create a tar.bzip2 file; system_cmd=" << oss.str();
   }
 
@@ -206,7 +207,7 @@ std::string const& db::tarbzip2base64_to_dir(std::string const& bzip2base64, std
   std::ostringstream oss;
   oss << "cat " << bzip2base64 << " |base64 -d |tar xjf - -C " << tmp_dir_name;
 
-  if (0 != system(oss.str().c_str())) {
+  if (0 != system(oss.str().c_str())) {  // NOLINT
     throw runtime_error("tarbzip2base64_to_dir") << "tarbzip2base64_to_dir: Unable to unzip configuration files; system_cmd=" << oss.str();
   }
 

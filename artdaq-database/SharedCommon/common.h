@@ -1,6 +1,8 @@
 #ifndef ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_COMMON_H_
 #define ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_COMMON_H_
 
+#include "TRACE/trace.h"
+
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
@@ -22,7 +24,6 @@
 #include <boost/core/demangle.hpp>
 #include <boost/lexical_cast.hpp>
 
-#include "TRACE/trace.h"
 // #define extra_traces 0
 
 #endif  // ARTDAQ_DATABASE_ARTDAQ_DATABASE_SHAREDCOMMON_COMMON_H_

@@ -1,15 +1,16 @@
 #define BOOST_TEST_DYN_LINK
 #define BOOST_TEST_MODULE (StringRoundTrip test)
 
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+
+#include "artdaq-database/JsonDocument/JSONDocument.h"
+
 #include <algorithm>
 #include <boost/test/unit_test.hpp>
 #include <fstream>
 #include <numeric>
 #include <random>
 #include <sstream>
-
-#include "../DatabaseConfigurationInterface.h"
-#include "artdaq-database/JsonDocument/JSONDocument.h"
 
 using namespace ots;
 using artdaq::database::docrecord::JSONDocument;
@@ -38,14 +39,16 @@ std::vector<std::string> loadInputsFromFile(const std::string& filename) {
     int depth = 1;
     size_t end = start + 1;
     while (depth > 0 && end < content.size()) {
-      if (content[end] == '{')
+      if (content[end] == '{') {
         depth++;
-      else if (content[end] == '}')
+      } else if (content[end] == '}') {
         depth--;
-      else if (content[end] == '"') {
+      } else if (content[end] == '"') {
         end++;
         while (end < content.size() && content[end] != '"') {
-          if (content[end] == '\\') end++;
+          if (content[end] == '\\') {
+            end++;
+          }
           end++;
         }
       }
@@ -58,7 +61,7 @@ std::vector<std::string> loadInputsFromFile(const std::string& filename) {
 }
 
 struct TestFixture {
-  TestFixture() : baseVersion((srand(time(nullptr)), rand() % 99999 + 100000)) {
+  TestFixture() : baseVersion((srand(time(nullptr)), rand() % 99999 + 100000)) {  // NOLINT
     inputs = loadInputsFromFile("test_cases.json");
 
     if (isQuickMode() && inputs.size() > 10) {
@@ -68,14 +71,14 @@ struct TestFixture {
       idx.resize(inputs.size() / 10);
       std::sort(idx.begin(), idx.end());
       std::vector<std::string> sampled;
-      for (auto i : idx) sampled.push_back(inputs[i]);
+      for (auto i : idx) sampled.push_back(inputs[i]);  // NOLINT
       inputs = std::move(sampled);
     }
 
-    std::cout << "Loaded " << inputs.size() << " test cases" << (isQuickMode() ? " (QUICK MODE)" : "") << "\n";
+    std::cout << "Loaded " << inputs.size() << " test cases" << (isQuickMode() ? " (QUICK MODE)" : "") << "\n";  // NOLINT(runtime/output_format)
   }
 
-  int nextVersion() { return baseVersion + (++versionOffset); }
+  int nextVersion() { return baseVersion + (++versionOffset); }  // NOLINT
 
   const int baseVersion;
   std::vector<std::string> inputs;
@@ -84,15 +87,17 @@ struct TestFixture {
   int versionOffset = 0;
 };
 
+// NOLINTNEXTLINE
 }  // namespace
 
-TestFixture fixture;
+TestFixture fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(string_roundtrip_test)
 
 BOOST_AUTO_TEST_CASE(json_roundtrip_ast_comparison) {
   DatabaseConfigurationInterface ifc;
-  int passed = 0, failed = 0;
+  int passed = 0;
+  int failed = 0;
 
   for (const auto& inputJson : fixture.inputs) {
     int version = fixture.nextVersion();
@@ -118,17 +123,18 @@ BOOST_AUTO_TEST_CASE(json_roundtrip_ast_comparison) {
       passed++;
     } else {
       failed++;
-      std::cout << "FAIL: " << inputJson.substr(0, 60) << "...\n";
+      std::cout << "FAIL: " << inputJson.substr(0, 60) << "...\n";  // NOLINT(runtime/output_format)
     }
   }
 
-  std::cout << "Passed: " << passed << "/" << fixture.inputs.size() << "\n";
+  std::cout << "Passed: " << passed << "/" << fixture.inputs.size() << "\n";  // NOLINT(runtime/output_format)
   BOOST_CHECK_EQUAL(failed, 0);
 }
 
 BOOST_AUTO_TEST_CASE(multiple_roundtrips_stability) {
   DatabaseConfigurationInterface ifc;
-  int stable = 0, unstable = 0;
+  int stable = 0;
+  int unstable = 0;
 
   for (const auto& inputJson : fixture.inputs) {
     std::vector<std::string> reads;
@@ -148,7 +154,10 @@ BOOST_AUTO_TEST_CASE(multiple_roundtrips_stability) {
     }
 
     if (reads.size() == 3) {
-      JSONDocument d0(inputJson), d1(reads[0]), d2(reads[1]), d3(reads[2]);
+      JSONDocument d0(inputJson);
+      JSONDocument d1(reads[0]);
+      JSONDocument d2(reads[1]);
+      JSONDocument d3(reads[2]);
       if (d0 == d1 && d1 == d2 && d2 == d3) {
         stable++;
       } else {
@@ -157,7 +166,7 @@ BOOST_AUTO_TEST_CASE(multiple_roundtrips_stability) {
     }
   }
 
-  std::cout << "Stable: " << stable << "/" << fixture.inputs.size() << "\n";
+  std::cout << "Stable: " << stable << "/" << fixture.inputs.size() << "\n";  // NOLINT(runtime/output_format)
   BOOST_CHECK_EQUAL(unstable, 0);
 }
 

@@ -9,9 +9,11 @@
 #include <memory>
 #include <string>
 
-#include "../DatabaseConfigurationInterface.h"
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
 
 using namespace ots;
+
+// NOLINTBEGIN(runtime/output_format)
 
 struct TestFixture {
   TestFixture() {
@@ -22,12 +24,12 @@ struct TestFixture {
 
   ~TestFixture() { std::cout << "SafeWrappers test fixture teardown\n"; }
 
-  const int _version = (srand(time(nullptr)), rand() % 99999 + 100000);
+  const int _version = (srand(time(nullptr)), rand() % 99999 + 100000);  // NOLINT
 
   int version() const { return _version; }
 };
 
-TestFixture fixture;
+TestFixture fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(safe_wrappers_test)
 
@@ -53,7 +55,8 @@ BOOST_AUTO_TEST_CASE(getVersions_safe_multiple_calls) {
   std::shared_ptr<ConfigurationBase> cfg = std::make_shared<TestConfiguration001>();
   auto ifc = DatabaseConfigurationInterface();
 
-  std::set<int> versions1, versions2;
+  std::set<int> versions1;
+  std::set<int> versions2;
 
   auto result1 = ifc.getVersions_safe(cfg.get(), versions1);
   auto result2 = ifc.getVersions_safe(cfg.get(), versions2);
@@ -192,7 +195,7 @@ BOOST_AUTO_TEST_CASE(compare_safe_and_throwing_getVersions) {
   std::set<int> throwingVersions;
   try {
     throwingVersions = ifc.getVersions(cfg.get());
-  } catch (...) {
+  } catch (...) {  // NOLINT
     throwingVersions.clear();
   }
 
@@ -210,7 +213,7 @@ BOOST_AUTO_TEST_CASE(compare_safe_and_throwing_findGlobalConfigurations) {
   std::set<std::string> throwingConfigs;
   try {
     throwingConfigs = ifc.findAllGlobalConfigurations("");
-  } catch (...) {
+  } catch (...) {  // NOLINT
     throwingConfigs.clear();
   }
 
@@ -229,7 +232,7 @@ BOOST_AUTO_TEST_CASE(compare_safe_and_throwing_loadGlobalConfiguration) {
   DatabaseConfigurationInterface::config_version_map_t throwingMap;
   try {
     throwingMap = ifc.loadGlobalConfiguration(configName);
-  } catch (...) {
+  } catch (...) {  // NOLINT
     throwingMap.clear();
   }
 
@@ -242,3 +245,5 @@ BOOST_AUTO_TEST_CASE(compare_safe_and_throwing_loadGlobalConfiguration) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

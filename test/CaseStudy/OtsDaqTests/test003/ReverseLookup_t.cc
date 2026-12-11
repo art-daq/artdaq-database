@@ -1,6 +1,8 @@
 #define BOOST_TEST_DYN_LINK
 #define BOOST_TEST_MODULE (ReverseLookup test)
 
+#include "../DatabaseConfigurationInterface.h"  // NOLINT
+
 #include <boost/test/unit_test.hpp>
 
 #include <dirent.h>
@@ -17,7 +19,7 @@
 #include <string>
 #include <vector>
 
-#include "../DatabaseConfigurationInterface.h"
+// NOLINTBEGIN(runtime/output_format)
 
 std::string readFileContent(const std::string& filepath) {
   std::ifstream file(filepath);
@@ -37,11 +39,11 @@ std::vector<std::string> listJsonFiles(const std::string& dirPath) {
     return files;
   }
 
-  struct dirent* entry;
+  struct dirent* entry = nullptr;
   while ((entry = readdir(dir)) != nullptr) {
     std::string name = entry->d_name;
     if (name.size() > 5 && name.substr(name.size() - 5) == ".json" && name != "index.json") {
-      files.push_back(dirPath + "/" + name);
+      files.push_back(dirPath + "/" + name);  // NOLINT
     }
   }
   closedir(dir);
@@ -136,8 +138,8 @@ using namespace ots;
 
 struct ReverseLookupTestData {
   ReverseLookupTestData() {
-    srand(time(nullptr));
-    baseVersion = rand() % 99999 + 100000;
+    srand(time(nullptr));                   // NOLINT
+    baseVersion = rand() % 99999 + 100000;  // NOLINT
     dbPath = getDatabasePath();
     std::cout << "=== REVERSE LOOKUP TEST SUITE ===\n";
     std::cout << "Base version: " << baseVersion << "\n";
@@ -150,7 +152,7 @@ struct ReverseLookupTestData {
   std::string dbPath;
 };
 
-ReverseLookupTestData fixture;
+ReverseLookupTestData fixture;  // NOLINT
 
 BOOST_AUTO_TEST_SUITE(reverse_lookup_test)
 
@@ -645,7 +647,9 @@ BOOST_AUTO_TEST_CASE(api_consistency_multiple_compositions) {
   int foundCount = 0;
   for (const auto& comp : createdComps) {
     bool found = apiResults.find(comp) != apiResults.end();
-    if (found) foundCount++;
+    if (found) {
+      foundCount++;
+    }
     BOOST_CHECK_MESSAGE(found, "Composition " << comp << " should be in API results");
   }
 
@@ -714,3 +718,5 @@ BOOST_AUTO_TEST_CASE(comprehensive_reverse_lookup_verification) {
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+// NOLINTEND(runtime/output_format)

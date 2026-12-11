@@ -9,7 +9,7 @@
 
 #define TRACE_NAME "convertxml2json.cpp"
 
-// TODO(mu2etrg): xml to json conversion code
+// TODO(mu2etrg): xml to json conversion code // NOLINT
 
 void artdaq::database::xmljson::debug::Xml2Json() {
   TRACE_CNTL("name", TRACE_NAME);

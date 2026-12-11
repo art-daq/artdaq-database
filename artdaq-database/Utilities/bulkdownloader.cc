@@ -144,6 +144,7 @@ int main(int argc, char* argv[]) try {
   std::atomic<int> total_error_count{0};
 
   for (std::size_t i = 0; i < nproc; i++) {
+    // NOLINTNEXTLINE
     workers.emplace_back([&queries, &queries_mutex, &file_names, &file_names_mutex, &total_error_count]() {
       auto my_file_names = std::vector<std::string>{};
       auto file_name = std::string{};
@@ -166,7 +167,9 @@ int main(int argc, char* argv[]) try {
         }
         options.readJsonData(query);
         options.format(cfo::data_format_t::fhicl);
-        if (read_document(options, file_name) != process_exit_code::SUCCESS) errorcount++;
+        if (read_document(options, file_name) != process_exit_code::SUCCESS) {
+          errorcount++;
+        }
         my_file_names.emplace_back(file_name);
       }
     });
@@ -197,7 +200,7 @@ int main(int argc, char* argv[]) try {
 } catch (...) {
   std::cerr << "Process exited with exception: " << boost::current_exception_diagnostic_information();
   return process_exit_code::UNCAUGHT_EXCEPTION;
-}
+}  // NOLINT(readability/fn_size)
 
 int read_document(Options const& options, std::string const& file_name) try {
   confirm(!file_name.empty());

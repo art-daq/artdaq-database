@@ -1,3 +1,7 @@
+#include "artdaq-database/SharedCommon/printStackTrace.h"
+#include "artdaq-database/SharedCommon/common.h"
+#include "artdaq-database/SharedCommon/process_exit_codes.h"
+
 #include <cxxabi.h>
 #include <dlfcn.h>
 #include <execinfo.h>
@@ -13,10 +17,6 @@
 #include <string>
 #include <typeinfo>
 
-#include "artdaq-database/SharedCommon/common.h"
-#include "artdaq-database/SharedCommon/printStackTrace.h"
-#include "artdaq-database/SharedCommon/process_exit_codes.h"
-
 #include <boost/exception/diagnostic_information.hpp>
 
 #ifdef TRACE_NAME
@@ -24,14 +24,14 @@
 #endif
 
 #ifndef TRACE_LVL
-#define TRACE_LVL 11
+#define TRACE_LVL 11  // NOLINT
 #endif
 
 #define TRACE_NAME "printStackTrace.cpp"
 
 namespace debug {
 namespace stack {
-void* last_frames[1024];
+void* last_frames[1024];  // NOLINT
 size_t last_size;
 }  // namespace stack
 }  // namespace debug
@@ -41,7 +41,7 @@ extern "C" {
 void __cxa_throw(void* ex, void* info, void (*dest)(void*)) {
   debug::stack::last_size = backtrace(debug::stack::last_frames, sizeof debug::stack::last_frames / sizeof(void*));
 
-  __cxa_throw_t* rethrow __attribute__((noreturn)) = (__cxa_throw_t*)dlsym(RTLD_NEXT, "__cxa_throw");
+  __cxa_throw_t* rethrow __attribute__((noreturn)) = (__cxa_throw_t*)dlsym(RTLD_NEXT, "__cxa_throw");  // NOLINT
 
   rethrow(ex, info, dest);
 }
@@ -49,7 +49,7 @@ void __cxa_throw(void* ex, void* info, void (*dest)(void*)) {
 __attribute__((noreturn)) void __cxa_throw(void* ex, std::type_info* info, void (*dest)(void*)) {
   debug::stack::last_size = backtrace(debug::stack::last_frames, sizeof debug::stack::last_frames / sizeof(void*));
 
-  auto* rethrow = (__cxa_throw_t*)dlsym(RTLD_NEXT, "__cxa_throw");
+  auto* rethrow = (__cxa_throw_t*)dlsym(RTLD_NEXT, "__cxa_throw");  // NOLINT
 
   rethrow(ex, info, dest);
 }
@@ -85,7 +85,7 @@ std::string getCxaThrowStack() {
 std::string demangle(std::string const& name) { return debug::demangle(name.c_str()); }
 
 std::string demangle(const char* name) {
-  int status;
+  int status = 0;
   std::unique_ptr<char, void (*)(void*)> realname(abi::__cxa_demangle(name, nullptr, nullptr, &status), &std::free);
   return status != 0 ? name : &*realname;
 }
@@ -113,7 +113,7 @@ std::string demangleStackTrace(void* const* trace, int size) {
     os << std::setw(3) << i << " " << make_readable(symbols[i - 1]) << "\n";
   }
 
-  free(symbols);
+  free(symbols);  // NOLINT
 
   return os.str();
 }
@@ -146,6 +146,9 @@ void signalHandler(int signum) {
     case SIGSTKFLT:
       name = "SIGSTKFLT";
       break;
+    default:
+      name = nullptr;
+      break;
   }
 
   if (name != nullptr) {
@@ -167,17 +170,17 @@ void terminateHandler() {
       std::rethrow_exception(exptr);
     } catch (std::exception const& ex) {
       size_t funcnamesize = 1024;
-      char funcname[1024];
+      char funcname[1024];  // NOLINT
       int status = 0;
 
       TLOG(TRACE_LVL) << __func__ << ": Terminate called after throwing an instance of \'"
-                      << abi::__cxa_demangle(typeid(ex).name(), funcname, &funcnamesize, &status) << "\'";
+                      << abi::__cxa_demangle(typeid(ex).name(), funcname, &funcnamesize, &status) << "\'";  // NOLINT
 
       TLOG(TRACE_LVL) << __func__ << ": what(): " << ex.what();
 
       TLOG(TRACE_LVL) << __func__ << ": details: " << pending;
 
-    } catch (...) {
+    } catch (...) {  // NOLINT
       TLOG(TRACE_LVL) << __func__ << ": Terminate called after throwing an instance of unknown exception";
     }
   } else {
@@ -209,7 +212,9 @@ void registerAbortHandler() {
 
 void registerTerminateHandler() { std::set_terminate(terminateHandler); }
 
-void registerUncaughtExceptionHandler() { /*std::set_unexpected(uncaughtExceptionHandler);*/ }
+void registerUncaughtExceptionHandler() {
+  // std::set_unexpected(uncaughtExceptionHandler);
+}
 
 void trace_enable() {
   TRACE_CNTL("name", TRACE_NAME);

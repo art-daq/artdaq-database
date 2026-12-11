@@ -30,7 +30,7 @@ struct key_of {
   key_of(key_of const&) = default;
   key_of& operator=(key_of const&) = default;
 
-  key_of(std::string const& k) : key(k) {}
+  explicit key_of(std::string const& k) : key(k) {}
 
   key_of(std::string const& k, typename comment_type::value_type const& c) : key(k), comment(c) {}
 
@@ -60,9 +60,9 @@ struct value_of {
   value_of(value_of const&) = default;
   value_of& operator=(value_of const&) = default;
 
-  operator value_type() { return value; };
+  operator value_type() { return value; }
 
-  value_of(value_type const& v) : value(v) {}
+  explicit value_of(value_type const& v) : value(v) {}
   value_of(value_type const& v, typename annotation_type::value_type const& a) : value(v), annotation(a) {}
 
   value_type value;
@@ -169,7 +169,9 @@ struct table_of : vector_of<KVP> {
     auto& pairs = vector_of<value_type>::values;
 
     for (auto& pair : pairs) {
-      if (key == pair.key) ++retValue;
+      if (key == pair.key) {
+        ++retValue;
+      }
     }
 
     return retValue;
@@ -218,7 +220,7 @@ using variant_value_of = boost::variant<boost::recursive_wrapper<TABLE_OF>, boos
 
 template <typename A>
 struct unwrapper {
-  unwrapper(A&);
+  explicit unwrapper(A&);
 
   template <typename T>
   T& value_as();

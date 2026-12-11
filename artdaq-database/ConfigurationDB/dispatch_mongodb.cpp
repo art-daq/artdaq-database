@@ -596,9 +596,9 @@ std::vector<JSONDocument> prov::findCompositionsContaining(ManageDocumentOperati
 
   TLOG(27) << "operation_findcompositionscontaining: begin (MongoDB)";
 
-  auto configurationType = options.collection();  // e.g., "ComponentConfig"
-  auto version = options.version();               // e.g., "v1.0"
-  auto entity = options.entity();                 // optional, e.g., "subsystem01"
+  auto const& configurationType = options.collection();  // e.g., "ComponentConfig"
+  auto const& version = options.version();               // e.g., "v1.0"
+  auto const& entity = options.entity();                 // optional, e.g., "subsystem01"
 
   if (configurationType.empty() || configurationType == apiliteral::notprovided) {
     throw runtime_error("operation_findcompositionscontaining") << "Configuration type (collection) is empty or not provided.";

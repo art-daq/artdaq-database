@@ -96,6 +96,6 @@ result_t ovlKeyValue::swap(ovlKeyValue* other) try {
   _value.swap(other->_value);
 
   return Success();
-} catch (...) {
+} catch (...) {  // NOLINT
   return Failure();
 }

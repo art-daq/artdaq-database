@@ -144,27 +144,27 @@ void ManageDocumentOperation::readJsonData(JsonData const& data) {
 
   try {
     configuration(boost::get<std::string>(dataAST.at(apiliteral::option::configuration)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     version(boost::get<std::string>(dataAST.at(apiliteral::option::version)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     entity(boost::get<std::string>(dataAST.at(apiliteral::option::entity)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     run(boost::get<std::string>(dataAST.at(apiliteral::option::run)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
     sourceFileName(boost::get<std::string>(dataAST.at(apiliteral::option::source)));
-  } catch (...) {
+  } catch (...) {  // NOLINT
   }
 
   try {
@@ -176,25 +176,25 @@ void ManageDocumentOperation::readJsonData(JsonData const& data) {
 
     try {
       version(boost::get<std::string>(filterAST.at(apiliteral::filter::version)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
     try {
       entity(boost::get<std::string>(filterAST.at(apiliteral::filter::entities)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
     try {
       configuration(boost::get<std::string>(filterAST.at(apiliteral::filter::configurations)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
     try {
       run(boost::get<std::string>(filterAST.at(apiliteral::filter::runs)));
-    } catch (...) {
+    } catch (...) {  // NOLINT
     }
 
-  } catch (...) {
+  } catch (...) {  // NOLINT
     TLOG(11) << "Options() no filter provided <" << data << ">";
   }
 }

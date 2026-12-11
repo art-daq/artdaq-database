@@ -64,7 +64,7 @@ std::vector<JSONDocument> StorageProvider<JSONDocument, MongoDB>::findConfigurat
   confirm(!search.empty());
   auto returnCollection = std::vector<JSONDocument>();
 
-  using timestamp_t = unsigned long long;
+  using timestamp_t = unsigned long long;  // NOLINT
   using ordered_timestamps_t = std::set<timestamp_t>;
   using config_timestamps_t = std::map<std::string, ordered_timestamps_t>;
   auto config_timestamps = config_timestamps_t();

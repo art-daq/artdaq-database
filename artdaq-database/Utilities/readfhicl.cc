@@ -1,12 +1,3 @@
-#include <fstream>
-#include <iostream>
-
-#include <boost/any.hpp>
-#include <boost/exception/diagnostic_information.hpp>
-#include <boost/program_options.hpp>
-#include <cstddef>
-#include <iterator>
-#include <regex>
 
 #include "artdaq-database/SharedCommon/printStackTrace.h"
 #include "artdaq-database/SharedCommon/process_exit_codes.h"
@@ -16,6 +7,15 @@
 #include "fhiclcpp/intermediate_table.h"
 #include "fhiclcpp/parse.h"
 #include "fhiclcpp/parse_shims.h"
+
+#include <boost/any.hpp>
+#include <boost/exception/diagnostic_information.hpp>
+#include <boost/program_options.hpp>
+#include <cstddef>
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <regex>
 
 using namespace fhicl;
 namespace bpo = boost::program_options;
@@ -130,7 +130,7 @@ int main(int argc, char* argv[]) try {
     size_t offset = 0;
 
     while (std::regex_search(begin, conf.cend(), match, regex)) {
-      conf.replace(offset + match.position(), match.length(), "fhicl_pound_include_" + std::to_string(idx++) + ":");
+      conf.replace(offset + match.position(), match.length(), "fhicl_pound_include_" + std::to_string(idx++) + ":");  // NOLINT
       offset += match.position() + match.length();
       std::advance(begin, match.position() + match.length());
     }

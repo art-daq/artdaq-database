@@ -11,7 +11,7 @@ namespace artdaq {
 namespace database {
 namespace json {
 
-using namespace boost::spirit;
+using namespace boost::spirit;  // NOLINT
 
 template <typename Iter>
 struct json_generator_grammar : karma::grammar<Iter, object_t()> {

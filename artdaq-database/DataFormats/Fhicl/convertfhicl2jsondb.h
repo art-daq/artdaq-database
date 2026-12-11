@@ -30,7 +30,7 @@ using datapair_t = std::pair<jsn::data_t, jsn::data_t>;
 using valuetuple_t = std::tuple<jsn::key_t const&, jsn::value_t const&, jsn::value_t const&>;
 
 struct return_pair {
-  return_pair(datapair_t& pair) : data{pair.first}, metadata{pair.second} {}
+  explicit return_pair(datapair_t& pair) : data{pair.first}, metadata{pair.second} {}
 
   template <typename T>
   T& data_() {
@@ -96,7 +96,7 @@ bool fhicl_to_ast(std::string const& fcl, std::string const& filename, jsn::obje
 
 namespace debug {
 void FCL2JSON();
-}
+}  // namespace debug
 
 }  // namespace fhicljson
 }  // namespace database

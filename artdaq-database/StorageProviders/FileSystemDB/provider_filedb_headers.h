@@ -18,12 +18,12 @@ namespace apiliteral = artdaq::database::configapi::literal;
 namespace dbfs = artdaq::database::filesystem;
 namespace dbfsl = dbfs::literal;
 
-using artdaq::database::filesystem::DBConfig;
-using artdaq::database::filesystem::FileSystemDB;
-using artdaq::database::filesystem::index::SearchIndex;
+using artdaq::database::filesystem::DBConfig;            // NOLINT
+using artdaq::database::filesystem::FileSystemDB;        // NOLINT
+using artdaq::database::filesystem::index::SearchIndex;  // NOLINT
 
-using artdaq::database::docrecord::JSONDocument;
-using artdaq::database::docrecord::JSONDocumentBuilder;
+using artdaq::database::docrecord::JSONDocument;         // NOLINT
+using artdaq::database::docrecord::JSONDocumentBuilder;  // NOLINT
 
 namespace jsonliteral = artdaq::database::dataformats::literal;
 

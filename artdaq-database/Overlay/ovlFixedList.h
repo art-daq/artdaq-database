@@ -5,13 +5,14 @@
 #include "artdaq-database/Overlay/ovlKeyValue.h"
 
 #include <memory>
+#include <sstream>
 #include <string>
 
 namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 template <typename T, std::uint32_t mask>
 class ovlFixedList final : public ovlKeyValue {
@@ -44,7 +45,6 @@ class ovlFixedList final : public ovlKeyValue {
   List_t make_list(array_t& /*array*/);
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
 
   List_t _list;
@@ -56,7 +56,7 @@ ovlFixedList<T, mask>::ovlFixedList(object_t::key_type const& key, value_t& entr
 
 template <typename T, std::uint32_t mask>
 std::string ovlFixedList<T, mask>::to_string() const {
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "{" << quoted_(key()) << ": [";
 
   for (auto const& entry : _list) oss << "\n" << entry.to_string() << ",";
@@ -138,15 +138,14 @@ template <typename T, std::uint32_t mask>
 result_t ovlFixedList<T, mask>::operator==(ovlFixedList const& other) const {
   if ((useCompareMask() & mask) == mask) return Success();
 
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "\nEntry lists disagree.";
   auto noerror_pos = oss.tellp();
 
   if (_list.size() != other._list.size())
     oss << "\n  Entry " << key() << " have different size: self,other=" << _list.size() << "," << other._list.size();
 
-  if (oss.tellp() == noerror_pos &&
-      std::equal(_list.cbegin(), _list.end(), other._list.cbegin(), [&oss](auto const& first, auto const& second) -> bool {
+  if (oss.tellp() == noerror_pos && std::equal(_list.cbegin(), _list.end(), other._list.cbegin(), [&oss](auto const& first, auto const& second) {
         auto result = first == second;
         if (result.first) return true;
         oss << result.second;

@@ -568,9 +568,9 @@ std::vector<JSONDocument> prov::findCompositionsContaining(ManageDocumentOperati
 
   TLOG(27) << "operation_findcompositionscontaining: begin (Filesystem)";
 
-  auto configurationType = options.collection();
-  auto version = options.version();
-  auto entity = options.entity();
+  auto const& configurationType = options.collection();
+  auto const& version = options.version();
+  auto const& entity = options.entity();
 
   if (configurationType.empty() || configurationType == apiliteral::notprovided) {
     throw runtime_error("operation_findcompositionscontaining") << "Configuration type (collection) is empty or not provided.";

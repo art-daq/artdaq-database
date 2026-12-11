@@ -1,20 +1,14 @@
 #include "artdaq-database/ConfigurationDB/common.h"
 
-#include "artdaq-database/ConfigurationDB/dboperation_exportimport.h"
-
-#include "artdaq-database/ConfigurationDB/shared_helper_functions.h"
-#include "artdaq-database/DataFormats/shared_literals.h"
-#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
-
-#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
-
 #include "artdaq-database/BasicTypes/basictypes.h"
+#include "artdaq-database/ConfigurationDB/configuration_dbproviders.h"
+#include "artdaq-database/ConfigurationDB/dboperation_exportimport.h"
+#include "artdaq-database/ConfigurationDB/options_operations.h"
+#include "artdaq-database/ConfigurationDB/shared_helper_functions.h"
 #include "artdaq-database/DataFormats/Json/json_common.h"
 #include "artdaq-database/DataFormats/shared_literals.h"
-
 #include "artdaq-database/JsonDocument/JSONDocumentBuilder.h"
-
-#include "artdaq-database/ConfigurationDB/options_operations.h"
+#include "artdaq-database/SharedCommon/configuraion_api_literals.h"
 
 #include <string>
 
@@ -75,7 +69,7 @@ result_t cfd::read_document_file(ManageDocumentOperation const& options, std::st
   }
 
   return Success();
-} catch (...) {
+} catch (...) {  // NOLINT
   return Failure(::debug::current_exception_diagnostic_information());
 }
 
@@ -93,7 +87,7 @@ result_t cfd::write_document_file(ManageDocumentOperation const& options, std::s
   detail::write_document(options, test_document);
 
 #ifdef _WRITE_DEBUG_FILE_
-  std::cout << "Returned buffer:\n" << result.second << "\n";
+  std::cout << "Returned buffer:\n" << result.second << "\n";  // NOLINT(runtime/output_format)
 
   auto file_out_name = std::string(artdaq::database::mkdir(tmpdir))
                            .append("/")
@@ -101,16 +95,16 @@ result_t cfd::write_document_file(ManageDocumentOperation const& options, std::s
                            .append("-")
                            .append(options.operation())
                            .append("-")
-                           .append(basename((char*)file_src_name.c_str()))
+                           .append(basename((char*)file_src_name.c_str()))  // NOLINT
                            .append(".txt");
 
   db::write_buffer_to_file(result, file_out_name);
 
-  std::cout << "Wrote file:" << file_out_name << "\n";
-#endif  //_WRITE_DEBUG_FILE_
+  std::cout << "Wrote file:" << file_out_name << "\n";  // NOLINT(runtime/output_format)
+#endif                                                  //_WRITE_DEBUG_FILE_
 
   return Success();
-} catch (...) {
+} catch (...) {  // NOLINT
   return Failure(::debug::current_exception_diagnostic_information());
 }
 

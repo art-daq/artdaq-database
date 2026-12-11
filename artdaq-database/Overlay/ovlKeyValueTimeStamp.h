@@ -12,7 +12,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 template <std::uint32_t mask, bool A = true, bool R = false>
 class ovlKeyValueTimeStamp final : public ovlKeyValue {
@@ -42,7 +42,6 @@ class ovlKeyValueTimeStamp final : public ovlKeyValue {
   ovlTimeStampUPtr_t map_removed(value_t& /*value*/);
   bool init(value_t& /*parent*/);
 
- private:
   bool _initOK;
   ovlTimeStampUPtr_t _assigned;
   ovlTimeStampUPtr_t _removed;
@@ -71,7 +70,7 @@ bool ovlKeyValueTimeStamp<mask, A, R>::init(value_t& parent) try {
   }
 
   return true;
-} catch (...) {
+} catch (...) {  // NOLINT
   confirm(false);
   throw;
 }
@@ -113,7 +112,7 @@ std::string& ovlKeyValueTimeStamp<mask, A, R>::removed() {
 
 template <std::uint32_t mask, bool A, bool R>
 std::string ovlKeyValueTimeStamp<mask, A, R>::to_string() const {
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "{";
   oss << quoted_(jsonliteral::name) << ":" << quoted_(name());
 
@@ -153,7 +152,7 @@ ovlTimeStampUPtr_t ovlKeyValueTimeStamp<mask, A, R>::map_removed(value_t& value)
 
 template <std::uint32_t mask, bool A, bool R>
 result_t ovlKeyValueTimeStamp<mask, A, R>::operator==(ovlKeyValueTimeStamp const& other) const {
-  std::ostringstream oss;
+  std::ostringstream oss;  // NOLINT
   oss << "\n" << key() << " records disagree.";
 
   auto noerror_pos = oss.tellp();

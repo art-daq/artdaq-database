@@ -14,7 +14,7 @@ namespace artdaq {
 namespace database {
 namespace overlay {
 namespace jsonliteral = artdaq::database::dataformats::literal;
-using namespace artdaq::database::result;
+using namespace artdaq::database::result;  // NOLINT
 
 using ovlData = ovlKeyValueWithMask<DOCUMENT_COMPARE_MUTE_DATA>;
 using ovlDataUPtr_t = std::unique_ptr<ovlData>;

@@ -139,9 +139,9 @@ bool test_convertconf2json(std::string const& input, std::string const& compare,
   if (!artdaq::database::confjson::conf_to_json(input, output)) return false;
 
   auto compare_result = artdaq::database::json::compare_json_objects(output, compare);
-  if (compare_result.first)
+  if (compare_result.first) {
     return true;
-  else {
+  } else {
     std::cout << "Convertion failed; error: " << compare_result.second << "\n";
     std::cerr << "output:\n" << output << "\n";
     std::cerr << "expected:\n" << compare << "\n";
@@ -163,9 +163,9 @@ bool test_convertjson2conf(std::string const& input, std::string const& compare,
 
   if (!artdaq::database::confjson::json_to_conf(input, output)) return false;
 
-  if (output == compare)
+  if (output == compare) {
     return true;
-  else {
+  } else {
     std::cout << "Convertion failed. \n";
     std::cerr << "output:\n" << output << "\n";
     std::cerr << "expected:\n" << compare << "\n";
