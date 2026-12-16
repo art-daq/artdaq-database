@@ -22,7 +22,7 @@
 #include <boost/core/demangle.hpp>
 #include <boost/lexical_cast.hpp>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 // #define extra_traces 0
 
 #endif /* _ARTDAQ_DATABASE_COMMON_H_ */
